@@ -130,7 +130,7 @@ $
 </td></tr><tr><td>
 ภาพที่ 6 
 </td></tr></table>
-ในการกำหนดดิสค์พาร์ทิชั่นสำหรับติดตั้งระบบ อูบุนตู ในภาพที่ 7 ขอให้ผู้อ่านเลือก "Use an entire disk" และยกเลือกการเลือก "Set up this disk as an LVM group" และกด Done
+ในการกำหนดดิสค์พาร์ทิชั่นสำหรับติดตั้งระบบ อูบุนตู ในภาพที่ 7 ขอให้ผู้อ่านเลือก "Use an entire disk" และ<b>ยกเลิก</b>การเลือก "Set up this disk as an LVM group" และกด Done
 <p>
 <table><tr><td>
 <img hight=350 width=525 src="https://github.com/kasidit/runQemu/blob/master/documents/install06.png"> <br>
