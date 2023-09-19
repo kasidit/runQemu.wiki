@@ -77,6 +77,7 @@ $ sudo apt install ninja-build
 $ sudo apt-get install python3-venv
 $ sudo apt install python3-sphinx
 $ sudo apt install python3-pip
+$ pip install sphinx-rtd-theme
 </pre>
 <p>
 ถัดจากนั้นก็ติดตั้งซอฟต์แวร์แพกเกจแนะนำ (recommended packages) ดังนี้
