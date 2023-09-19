@@ -138,6 +138,7 @@ $
 หลังจากนั้นผู้อ่านต้องคอมไพล์ซอร์สโค้ดด้วยคำสั่ง "make" ซึ่งจะใช้เวลาพอสมควร และติดตั้งสู่ prefix ไดเรกทอรี่ ด้วย "make install" (ในกรณีที่ installation ไดเรกทอรี่ เป็นไดเร็กตอรี่ที่ต้องใช้ root access ผู้อ่านต้องใช้คำสั่ง sudo)
 <p>
 <pre>
+$ mkdir $HOME/qemu
 $
 $ ../configure --prefix=$HOME/qemu --target-list=x86_64-softmmu,x86_64-linux-user \
                --enable-kvm 
