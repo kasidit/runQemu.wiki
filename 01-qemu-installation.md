@@ -76,6 +76,7 @@ $ sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
 $ sudo apt install ninja-build
 $ sudo apt-get install python3-venv
 $ sudo apt install python3-sphinx
+$ sudo apt install python3-pip
 </pre>
 <p>
 ถัดจากนั้นก็ติดตั้งซอฟต์แวร์แพกเกจแนะนำ (recommended packages) ดังนี้
