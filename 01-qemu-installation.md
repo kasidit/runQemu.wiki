@@ -74,6 +74,7 @@ $ sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
 ในกรณีที่ผู้อ่านต้องการคอมไพล์และติดตั้งคิวอีมูเวอร์ชั่นสูงกว่า 4.1.0 (เช่นเวอร์ชั่น 6.1.0) ผู้อ่านอาจต้องติดตั้งเพจเกจ ninja-build
 <pre>
 $ sudo apt install ninja-build
+$ sudo apt-get install python3-venv
 </pre>
 <p>
 ถัดจากนั้นก็ติดตั้งซอฟต์แวร์แพกเกจแนะนำ (recommended packages) ดังนี้
