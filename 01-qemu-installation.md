@@ -78,12 +78,10 @@ $ sudo apt install ninja-build
 ในกรณีของ เวอร์ชั่น 8.1.0 ผู้อ่านอาจต้องติดตั้ง package ต่อไปนี้
 <pre>
 $ sudo apt-get install python3-venv
-$ sudo apt install python3-sphinx
 $ sudo apt install python3-pip
 $ export LC_ALL="en_US.UTF-8"
 $ export LC_CTYPE="en_US.UTF-8"
 $ sudo dpkg-reconfigure locales
-$ pip install sphinx-rtd-theme
 </pre>
 <p>
 ถัดจากนั้นก็ติดตั้งซอฟต์แวร์แพกเกจแนะนำ (recommended packages) ดังนี้
