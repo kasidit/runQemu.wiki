@@ -45,8 +45,7 @@ $
 <p>
 <pre>
 $ sudo apt update
-$ sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients \
-           bridge-utils virtinst virt-manager
+$ sudo apt install qemu-kvm 
 $
 $ which qemu-system-x86_64
 /usr/bin/qemu-system-x86_64
@@ -54,6 +53,15 @@ $
 $ qemu-system-x86_64 --version
 QEMU emulator version 4.2.1 (Debian 1:4.2-3ubuntu6.18)
 Copyright (c) 2003-2019 Fabrice Bellard and the QEMU Project developers
+$
+</pre>
+<p>
+ผู้อ่านอาจติดตั้ง packages ต่อไปนี้เพิ่มเติม ถ้าต้องการใช้ libvirt utility 
+<p>
+<pre>
+$ sudo apt update
+$ sudo apt install libvirt-daemon-system libvirt-clients \
+           bridge-utils virtinst virt-manager
 $
 </pre>
 <p>
