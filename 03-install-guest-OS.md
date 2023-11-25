@@ -185,6 +185,44 @@ $
 </td></tr></table>
 <p>
 <p>
+หลังจากนั้น ให้ผู้อ่านเลือก Reboot Now ซึ่งถ้าเป็นเครื่องจริงมันจะ CDROM และรันเครื่องใหม่จาก Hard Disk แต่ เมื่อเป็นวีเอ็มมันจีง eject CDROM ไม่ได้และเกิด error ขึ้น ในการแก้ปัญหา ผู้อ่านต้องปิดเครื่องโดยใช้ คิวอีมูมอนิเตอร์ ใน Section 3.2 เพื่อปิดเครื่องวีเอ็ม (ขอให้ดูคำอธิบายใน Section 3.2 ข้างล่างเพื่อปิดเครื่องวีเอ็มแล้วกลับมา ณ จุดนี้อีกทีหนึ่ง)
+<p> 
+หลังจากกลับมาจากการปิดเครื่องแล้ว ผู้อ่านต้องกลับไปดูที่เครื่องโฮสต์แล้ว สร้างสคริปต์ไฟล์ใหม่ชื่อ runQemu-on-base-qcow2-img.sh ด้วยคำสั่ง 
+<p>
+<pre>
+$ cp runQemu-on-base-qcow2-img-cdrom.sh runQemu-on-base-qcow2-img.sh
+</pre>
+<p>
+แล้วเข้าไปเปลี่ยนแปลงไฟล์นั้น โดยเปลี่ยน -boot d เป็น -boot c แทน (ผู้อ่านจะลบ option -cdrom ออกหรือไม่ก็ได้) option -boot c คือการสั่งให้วีเอ็มบูต เกสต์โอเอสต์จาก Hard Disk 
+<p> 
+<pre>
+$ nano runQemu-on-base-qcow2-img.sh
+$ cat runQemu-on-base-qcow2-img.sh
+numsmp="4"
+memsize="4G"
+imgloc=${HOME}/images
+isoloc=${HOME}/images
+imgfile="ubuntu2004qcow2.img"
+exeloc="/usr/bin"
+#
+sudo ${exeloc}/qemu-system-x86_64 \
+     -enable-kvm -smp ${numsmp} \
+     -m ${memsize} \
+     -drive file=${imgloc}/${imgfile},format=qcow2 \
+     -boot c \
+     -cdrom ${isoloc}/ubuntu-20.04.3-live-server-amd64.iso \
+     -vnc :95 \
+     -net nic -net user
+$
+</pre>
+<p>
+หลังจากสร้างไฟล์แล้วก็รันวีเอ็มด้วยคำสั่ง 
+<pre>
+$ sudo ./runQemu-on-base-qcow2-img.sh &
+</pre>
+<p>
+ผู้อ่านจะได้วีเอ็มที่มี ubuntu 20.04 ที่ติดตั้งไป รันขึ้นมา และเข้าใช้งานได้ทาง VNC client
+<p>
 <h2>3.2 การใช้คิวอีมูมอนิเตอร์</h2>
 <p>
 คิวอีมูมอนิเตอร์ (qemu monitor) เป็นหน้าจอคอนโซลพิเศษของคิวอีมูที่ใช้รอรับคำสั่งเพื่อจัดการวีเอ็ม โดยที่ผู้อ่าน สามารถเข้าถึงหน้าจอนี้ได้โดย กดปุ่ม ctrl-alt-2 (ctrl-command-2 บนเครื่อง mac) บนวีเอ็นซีคอนโซลและหลังจากใช้งานคิวอีมูมอนิเตอร์เสร็จแล้ว ผู้อ่านสามารถกดปุ่ม ctrl-alt-1 (ctrl-command-1 บนเครื่อง mac) เพื่อเปลี่ยนหน้าจอกลับไปยังวีเอ็นซีคอนโซลของเกสท์โอเอส คำสั่งที่ผู้อ่านสามารถออกคำสั่งบนคิวอีมูมอนิเตอร์มีหลายคำสั่ง ยกตัวอย่างเช่น 
