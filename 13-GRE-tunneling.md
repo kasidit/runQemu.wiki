@@ -48,7 +48,9 @@
 
 <h2>13.1 การสร้างจีอาร์อีทันเนิลระหว่างเครื่องโฮสต์สองเครื่อง</h2>
 
-<img width="665" alt="image" src="https://user-images.githubusercontent.com/3139846/208250598-e7daa3af-6e88-4de8-904e-9f06475ed45f.png">
+
+<img width="665" alt="image" src="https://github.com/kasidit/runQemu/assets/3139846/7d9d526d-581b-4f88-b8da-6a0b23d45d97">
+
 <br>ภาพ 5-11 ก่อนการเชื่อมต่อ GRE tunnelling ระหว่างโฮสต์
 
 ในกรณีที่ ens4 ถูกเชื่อมต่อเป็น port หนึ่งของ br-int บนโฮสต์ host1 และ host2 ผู้อ่านต้องลบมันออกไปจาก br-int ด้วยคำสั่ง
@@ -62,7 +64,9 @@ $ sudo ovs-vsctl del-port ens4
  
 <b>ขั้นที่ 1 :</b> ผู้อ่านจะสร้างทันเนิลเอ็นพอยท์ (Tunnel End-Point) บนเครื่องโฮสต์ทั้งสอง ทันเนิลเอ็นพอยท์ทั้งสองเป็นเสมือนจุดอ้างอิงสำหรับส่งไอพีแพคเกตข้ามเครื่อง
 
-<img width="668" alt="image" src="https://user-images.githubusercontent.com/3139846/208307059-d78d63ca-1715-46d4-b617-add77fbbb5e5.png">
+
+<img width="389" alt="image" src="https://github.com/kasidit/runQemu/assets/3139846/27e4d65e-1ef4-4a74-9c6d-b7d13736578f">
+
 <br>ภาพ 5-12 การสร้าง GRE tunnel endpoints
 <p>
 ในการสร้างเอ็นด์พอยท์บนเครื่อง host1 ผู้อ่านจะต้องทำดังนี้
@@ -100,7 +104,9 @@ $ sudo ifconfig tep1 up
 <p>
 ผลที่ได้จากการออกคำสั่งข้างต้นบนเครื่องโฮสต์ทั้งสอง เป็นดังภาพ 5-12 ผู้อ่านสามารถทดสอบว่าเอ็นด์พอยท์ทั้งสองสามารถติดต่อกันได้โดยการ ping ข้ามเครื่องจาก host2 ไปยัง host1
 
-<img width="682" alt="image" src="https://user-images.githubusercontent.com/3139846/208307506-143c3442-76b6-4270-a69a-92aea6f98a77.png">
+
+<img width="382" alt="image" src="https://github.com/kasidit/runQemu/assets/3139846/8946553c-fd78-40aa-b686-0bf999fa5b54">
+
 <br>ภาพ 5-13 การสร้าง GRE tunnel ระหว่าง br-int
 <p>
 <pre>
@@ -223,7 +229,9 @@ On host1:
 $ sudo ip link set dev gw1 mtu 1450
 </pre>
 <p>
-<img width="674" alt="image" src="https://user-images.githubusercontent.com/3139846/208308935-7a15e447-459d-441d-99fe-68d64b2a3b97.png">
+
+<img width="403" alt="image" src="https://github.com/kasidit/runQemu/assets/3139846/06256bc4-a72e-428d-8aed-cd0f3d4fd67a">
+
 <br>ภาพ 5-14 การกำหนดค่า MTU สำหรับ GRE tunnelling
 <p>
 ในการกำหนดค่าไอพีและขนาดเอ็มทียูของวีเอ็ม ยกตัวอย่างเช่น vm1 ผู้อ่านสามารถกำหนดค่าด้วยเน็ตแพลนในไฟล์ 00-installer-config.yaml ดังที่จะแสดงต่อไป (ในกรณีที่ผู้อ่านสร้างไฟล์อิมเมจของวีเอ็มด้วย cloud-init อิมเมจ ต้องกำหนดค่าในไฟล์ 50-cloud-init.yaml แทน) และ
