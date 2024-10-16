@@ -58,7 +58,7 @@ imgloc=${HOME}/images/
 #
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -cpu host,kvm=off \
      -smp ${numsmp} \
@@ -91,7 +91,7 @@ imgloc=${HOME}/images/
 #
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -cpu host,kvm=off \
      -smp ${numsmp} \
@@ -113,7 +113,7 @@ $
 <pre>
 On host1: 
 $ cd ${HOME}/scripts
-$ ./vm2.sh &
+$ ./vm2.sh 
 </pre>
 
 หลังจากนั้น ผู้อ่านจะต้องล็อกอินเข้าสู่ vm2 และเปลี่ยนค่าไอพีแอดรสจากค่าเดิม (10.90.0.11) ที่ได้รับมาจากการอ้างอิงไฟล์ vm1.img เป็น base image ให้เป็นค่าใหม่คือ 10.90.0.12 รวมทั้งเปลี่ยนชื่อเครื่อง และค่าในไฟล์ /etc/hosts ด้วย
@@ -253,7 +253,7 @@ etcloc=${HOME}/etc
 imgloc=${HOME}/images/
 <b>imgfile="vm3.ovl"</b>
 exeloc="/usr/bin"
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -cpu host,kvm=off \
      -smp ${numsmp} \
@@ -280,7 +280,7 @@ etcloc=${HOME}/etc
 imgloc=${HOME}/images/
 <b>imgfile="vm4.ovl"</b>
 exeloc="/usr/bin"
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -cpu host,kvm=off \
      -smp ${numsmp} \
@@ -359,7 +359,7 @@ PING 10.0.0.10 (10.0.0.10) 56(84) bytes of data.
 <pre>
 On host2: 
 $ sudo ufw allow 5913  
-$ ./vm3.sh &
+$ ./vm3.sh 
 $ 
 </pre>
 
