@@ -71,7 +71,7 @@ isoloc=${HOME}/images
 imgfile="ubuntu2004qcow2.ovl"
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm -smp ${numsmp} \
      -m ${memsize} \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
@@ -80,7 +80,7 @@ sudo ${exeloc}/qemu-system-x86_64 \
      -net nic \
      -net user,hostfwd=tcp::11022-:22
 $
-$ ./runQemu-on-base-qcow2-ovl.sh &
+$ ./runQemu-on-base-qcow2-ovl.sh 
 [1] 5296
 $
 </pre>
