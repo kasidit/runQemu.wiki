@@ -27,7 +27,7 @@ imgloc=${HOME}/images/
 #
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -cpu host,kvm=off \
      -smp ${numsmp} \
@@ -50,7 +50,7 @@ $
 $ cd ${HOME}/scripts
 $ sudo ufw allow 5911
 $ chmod 755 vm1.sh
-$ ./vm1.sh &
+$ ./vm1.sh
 </pre>
 
 <h2>10.2 ทดสอบการเชื่อมต่อระหว่างเครื่อง host1 และ host2 ผ่าน ens4</h2>
