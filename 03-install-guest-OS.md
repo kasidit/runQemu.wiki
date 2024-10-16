@@ -36,7 +36,7 @@ isoloc=${HOME}/images
 imgfile="ubuntu2004qcow2.img"
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm -smp ${numsmp} \
      -m ${memsize} \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
@@ -78,7 +78,7 @@ $
 <p>
 <pre>
 $ chmod 755 runQemu-on-base-img-cdrom.sh
-$ ./runQemu-on-base-qcow2-img-cdrom.sh &
+$ ./runQemu-on-base-qcow2-img-cdrom.sh 
 [2] 1728
 $
 </pre>
@@ -205,7 +205,7 @@ isoloc=${HOME}/images
 imgfile="ubuntu2004qcow2.img"
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm -smp ${numsmp} \
      -m ${memsize} \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
@@ -218,7 +218,7 @@ $
 <p>
 หลังจากสร้างไฟล์แล้วก็รันวีเอ็มด้วยคำสั่ง 
 <pre>
-$ sudo ./runQemu-on-base-qcow2-img.sh &
+$ sudo ./runQemu-on-base-qcow2-img.sh 
 </pre>
 <p>
 ผู้อ่านจะได้วีเอ็มที่มี ubuntu 20.04 ที่ติดตั้งไป รันขึ้นมา และเข้าใช้งานได้ทาง VNC client
