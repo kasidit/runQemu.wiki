@@ -20,7 +20,7 @@ isoloc=${HOME}/images
 imgfile="ubuntu2004qcow2.img"
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm -smp ${numsmp} \
      -m ${memsize} \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
@@ -34,7 +34,7 @@ $
 หลังจากนั้นให้ ผู้อ่านสามารถประมวลผล คิวอีมู ด้วยคำสั่ง
 <p>
 <pre>
-$ ./runQemu-on-base-qcow2-img.sh &
+$ ./runQemu-on-base-qcow2-img.sh
 </pre>
 <p>
 หลังจากรันวีเอ็ม ผู้อ่านสามารถล็อกอินเข้าใช้งานวีเอ็มได้ด้วยโปรแกรมวีเอ็ซีไคลเอ้นท์ หรือโปรแกรม ssh ในกรณีที่ผู้อ่านจะล้อกอินทางไกลด้วยโปรแกรม ssh ผู้อ่านสามารถใช้คำสั่งข้างล่างจากเครื่องโอส 10.100.20.151 <b>หมายเหตุ:</b> จากการติดตั้งก่อนหน้าวีเอ็มเครื่องนี้มีบัญชีผู้ใช้ชื่อ openstack และชื่อเครื่องคือ openstack 
