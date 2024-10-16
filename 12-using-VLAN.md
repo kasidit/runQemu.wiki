@@ -541,7 +541,7 @@ imgfile="vm1.ovl"
 #
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -cpu host,kvm=off \
      -smp ${numsmp} \
