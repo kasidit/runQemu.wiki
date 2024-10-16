@@ -192,7 +192,7 @@ isoloc=${HOME}/images
 imgfile="ubuntu2004qcow2.ovl"
 exeloc="/usr/bin"
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm -smp ${numsmp} \
      -m ${memsize} \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
@@ -206,7 +206,7 @@ $
 หลังจากนั้นให้รันวีเอ็ม
 <p>
 <pre>
-$ ./runQemu-on-br-network.sh &
+$ ./runQemu-on-br-network.sh
 </pre>
 <p>
 เมื่อวีเอ็มเริ่มต้นการทำงาน เกสท์โอเอส คืออูบุนตู ในที่นี้จะกำหนดค่าไอพีของวีเอ็ม ตามปกติแล้วการกำหนดค่าไอพีโดยดีฟอลต์ของอูบุนตู จะใช้ดีเอชซีพีโปรโตคอล (DHCP Protocol) ดังนั้นการกำหนดค่าไอพีเมื่อวีเอ็มเริ่มต้นการทำงานจะทำให้เกิดสถานการณ์ที่เป็นไปได้สองสถานการณ์ขึ้นอยู่กับระบบเครือข่าย L2 ที่วีเอ็มเชื่อมต่อด้วย ดังต่อไปนี้ 
