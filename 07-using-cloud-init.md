@@ -238,7 +238,7 @@ ciimg="my-cicfg.img"
 exeloc="/usr/bin"
 #
 #
-sudo ${exeloc}/qemu-system-x86_64 \
+sudo -b ${exeloc}/qemu-system-x86_64 \
      -enable-kvm \
      -smp ${numsmp} \
      -m ${memsize} \
@@ -248,7 +248,7 @@ sudo ${exeloc}/qemu-system-x86_64 \
      -vnc :81 \
      -netdev type=tap,script=${etcloc}/qemu-ifup,downscript=${etcloc}/qemu-ifdown,id=hostnet1 \
      -device virtio-net-pci,romfile=,netdev=hostnet1,mac=00:81:11:00:01:81 \
-     -rtc base=localtime,clock=vm  &
+     -rtc base=localtime,clock=vm 
 $
 </pre>
 <p>
