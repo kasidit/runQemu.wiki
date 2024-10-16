@@ -109,7 +109,7 @@ imgloc=${HOME}/images
 isoloc=${HOME}/images
 imgfile="vm.img"
 exeloc="/usr/bin"
-sudo ${exeloc}/qemu-system-x86_64 -enable-kvm \
+sudo -b ${exeloc}/qemu-system-x86_64 -enable-kvm \
      -smp ${numsmp} \
      -m ${memsize} -drive file=${imgloc}/${imgfile},format=qcow2 \
      -boot c \
@@ -120,7 +120,7 @@ sudo ${exeloc}/qemu-system-x86_64 -enable-kvm \
 $
 $ chmod 755 vm.sh
 $  
-$ ./vm.sh &
+$ ./vm.sh 
 $
 </pre>
 ผู้อ่านจะเห็นว่าออปชั่นพารามีเตอร์ที่กำหนดให้กับคิวอีมูส่วนใหญ่จะคล้ายกับที่ได้บรรยายไปแล้วตอนเชื่อมต่อกับลินุกซ์บริดจ์ แต่สคริปต์ข้างต้นจะมีการกำหนดค่าเกี่ยวกับการเชื่อมต่อกับระบบเครือข่ายที่แตกต่างจากเดิมดังนี้
