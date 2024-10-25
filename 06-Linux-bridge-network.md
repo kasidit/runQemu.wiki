@@ -19,7 +19,7 @@ $ sudo apt install bridge-utils ifupdown
 <p>
 ก่อนที่จะสร้างและกำหนดค่าบริดจ์เสมือนด้วย netplan ผู้อ่านสามารถเรียกดูเนื้อหาของไฟล์ /etc/netplan/00-installer-config.yaml ได้ดังนี้
 <p>
-<detail>
+<details>
 <summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
 <p>
 <pre>
@@ -40,7 +40,7 @@ network:
   version: 2
 $
 </pre>
-</detail>
+</details>
 <p>
 หลังจากนั้น ผู้อ่านสามารถเปลี่ยนเนื้อหาของไฟล์ให้เป็นดังต่อไปนี้ 
 <p>
