@@ -95,7 +95,7 @@ network:
   version: 2
 $
 </pre>
-<details>
+</details>
 <p>
 ในกรณีของ ubuntu 22.04 หรือใหม่กว่า ระบบ netplan เลิกใช้ข้อความ gateway4 ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์ในไฟล์ 00-installer-config.yaml ดังนี้ 
 <p>
@@ -276,6 +276,40 @@ $ ./runQemu-on-br-network.sh
 <li>แต่ในกรณีที่ระบบเครือข่ายไม่ได้ใช้ดีเอชซีพีโปรโตคอล เกสท์โอเอสจะไม่สามารถติดต่อกับดีเอชซีพีเซิร์ฟเวอร์ได้และจะรอประมาณ 5 นาที ก่อนที่จะข้ามการกำหนดระบบเครือข่าย เข้าสู่การล็อกอิน หลังจากผู้ใช้ล็อกอินแล้วผู้ใช้ต้องกำหนดค่าไอพีแอดเดรสให้วีเอ็มด้วยตนเอง (สมมุตอว่าระบบเครือข่ายที่ผู้อ่านใช้ในการทดลองนี้เป็นระบบเครือข่ายประเภทนี้)
 </ol>
 อย่างไรก็ตามไม่ว่าจะเป็นกรณีใดข้างต้น หลังจากรันวีเอ็ม ผู้อ่านจะต้องใช้วีเอ็นซีคอนโซลเพื่อล็อกอินเข้าสู่วีเอ็ม (ซึ่งสามารถเข้าถึงที่ vnc endpoint 10.100.20.151:95) และกำหนดค่าไอพีให้กับวีเอ็ม ในตัวอย่างข้างล่าง 
+<p>
+<details>
+<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
+<p>
+<pre>
+On vm: 
+vm$ cat /etc/netplan/00-installer-config.yaml
+...
+network:
+  ethernets:
+    ens3:
+      dhcp4: true
+  version: 2
+$
+$ sudo nano /etc/netplan/00-installer-config.yaml
+$ cat /etc/netplan/00-installer-config.yaml
+...
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+      addresses:
+        - 10.100.20.201/24
+      gateway4: 10.100.20.1
+      nameservers: 
+        addresses:
+          - 8.8.8.8
+        search:
+          - tu.ac.th
+  version: 2
+$ 
+</pre>
+</details>
+สำหรับ Ubuntu 22.04 <br>
 <p>
 <pre>
 On vm: 
