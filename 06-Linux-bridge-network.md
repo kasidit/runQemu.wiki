@@ -19,6 +19,9 @@ $ sudo apt install bridge-utils ifupdown
 <p>
 ก่อนที่จะสร้างและกำหนดค่าบริดจ์เสมือนด้วย netplan ผู้อ่านสามารถเรียกดูเนื้อหาของไฟล์ /etc/netplan/00-installer-config.yaml ได้ดังนี้
 <p>
+<detail>
+<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
+<p>
 <pre>
 On host: 
 $ cat /etc/netplan/00-installer-config.yaml 
@@ -37,6 +40,7 @@ network:
   version: 2
 $
 </pre>
+</detail>
 <p>
 หลังจากนั้น ผู้อ่านสามารถเปลี่ยนเนื้อหาของไฟล์ให้เป็นดังต่อไปนี้ 
 <p>
@@ -66,6 +70,9 @@ network:
   version: 2
 $
 </pre>
+<p>
+ในกรณีของ ubuntu 22.04 หรือใหม่กว่า ระบบ netplan เลิกใช้ข้อความ gateway4 ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์ในไฟล์ 00-installer-config.yaml ดังนี้ 
+
 <p>
 เนื้อหาของไฟล์ 00-installer-config.yaml ใหม่ข้างต้น มีความหมายดังนี้
 <ol>
