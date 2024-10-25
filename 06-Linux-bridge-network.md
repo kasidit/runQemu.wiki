@@ -66,6 +66,9 @@ $
 <p>
 หลังจากนั้น ผู้อ่านสามารถเปลี่ยนเนื้อหาของไฟล์ให้เป็นดังต่อไปนี้ 
 <p>
+<details>
+<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
+<p>
 <pre>
 On host:
 $ sudo nano /etc/netplan/00-installer-config.yaml
@@ -92,9 +95,38 @@ network:
   version: 2
 $
 </pre>
+<details>
 <p>
 ในกรณีของ ubuntu 22.04 หรือใหม่กว่า ระบบ netplan เลิกใช้ข้อความ gateway4 ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์ในไฟล์ 00-installer-config.yaml ดังนี้ 
-
+<p>
+<pre>
+On host:
+$ sudo nano /etc/netplan/00-installer-config.yaml
+$ cat /etc/netplan/00-installer-config.yaml
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+        - 10.100.20.151/24
+      routes: 
+        - to: default
+          via: 10.100.20.1      
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+        search: 
+        - tu.ac.th
+  version: 2
+$
+</pre>
 <p>
 เนื้อหาของไฟล์ 00-installer-config.yaml ใหม่ข้างต้น มีความหมายดังนี้
 <ol>
