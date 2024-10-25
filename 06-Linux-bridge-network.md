@@ -330,7 +330,9 @@ network:
       dhcp4: false
       addresses:
         - 10.100.20.201/24
-      gateway4: 10.100.20.1
+      routes: 
+        - to: default
+          via: 10.100.20.1    
       nameservers: 
         addresses:
           - 8.8.8.8
