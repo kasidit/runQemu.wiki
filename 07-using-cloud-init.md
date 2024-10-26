@@ -117,6 +117,7 @@ $
 <p>
 ในตัวอย่างต่อไปนี้ ผู้อ่านจะกำหนดให้วีเอ็มใหม่เชื่อมต่อเข้ากับบริดจ์ br0 บนเครื่องโฮสต์ในภาพ 4-12 โดยสร้างไฟล์ชื่อ my-network-v1.cfg ซึ่งมีรายละเอียดดังต่อไปนี้
 <p>
+สำหรับ Ubuntu 20.04
 <pre>
 $ vi my-network-v1.cfg
 $ cat my-network-v1.cfg
@@ -126,6 +127,23 @@ ethernets:
      dhcp4: false
      addresses: [ 10.100.20.202/24 ]
      gateway4: 10.100.20.1
+     nameservers:
+       addresses: [ 8.8.8.8 ]
+       search: [ cs.tu.ac.th ]
+$ 
+</pre>
+สำหรับ Ubuntu 22.04
+<pre>
+$ vi my-network-v1.cfg
+$ cat my-network-v1.cfg
+version: 2
+ethernets:
+  ens3:
+     dhcp4: false
+     addresses: [ 10.100.20.202/24 ]
+     routers: 
+       - to: 0.0.0.0/0
+         via: 10.100.20.1
      nameservers:
        addresses: [ 8.8.8.8 ]
        search: [ cs.tu.ac.th ]
