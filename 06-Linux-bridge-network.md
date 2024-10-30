@@ -81,7 +81,7 @@ network:
   bridges:
     br0: 
       interfaces: [ ens3 ]
-macaddress: 00:37:70:67:ef:13
+      macaddress: 1111
       parameters:
         stp: true
         forward-delay: 0
