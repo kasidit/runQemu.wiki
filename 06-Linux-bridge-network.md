@@ -1,6 +1,5 @@
 # 06. การเชื่อมต่อ คิวอีมู เข้ากับ L2 Network ด้วยลินุกซ์บริดจ์
 ในกรณีที่ผู้อ่านต้องการเข้าถึงวีเอ็มจากระบบเครือข่ายได้และต้องการให้วีเอ็มมีค่าไอพีแอดเดรสที่อยู่ในระบบเครือข่ายเลเยอร์สอง (L2) เดียวกันกับเครื่องโฮสต์ (10.100.20.151) ผู้อ่าน สามารถกำหนดให้วีเอ็มใช้ระบบเครือข่ายแบบลินุกซ์บริดจ์ (Linux Bridge) ซึ่งมีลักษณะการเชื่อมต่อระหว่างวีเอ็มกับระบบเครือข่ายภายนอกดังภาพที่ 1 ระบบเครือข่ายแบบลินุกซ์บริดจ์เป็นระบบเครือข่ายภายในของระบบปฏิบัติการลินุกซ์ที่อนุญาตให้ผู้ใช้สร้างบริดจ์เสมือนที่ใช้เชื่อมต่อวีเอ็มภายในระบบลินุกซ์ ซึ่งผู้อ่านสามารถเชื่อมต่อเครื่องโฮสต์เข้ากับลินุกซ์บริดจได้ด้วย ซึ่งจะส่งผลให้เครื่องโฮสต์และวีเอ็มภายในโฮสต์ใช้งานระบบเครือข่ายและซับเน็ตเดียวกัน ในภาพ 1 สมมุติว่าเราสร้างบริดจ์ชื่อ br0 ซึ่งจะเชื่อมต่อกับเน็ตเวิร์คอินเตอร์เฟส ens3 ของเครื่องโฮสต์เพื่อติดต่อสื่อสารกับระบบเครือข่ายภายนอกและ เชื่อมต่อกับเครื่องโฮสต์ที่มีไอพีคือ 10.100.20.151 และเครื่องวีเอ็มที่มีค่าไอพีคือ 10.100.20.201
-testtest
 <p>
 <table><tr><td>
 <img hight=350 width=525 src="https://github.com/kasidit/runQemu/blob/master/documents/qemuBridgenetwork2.png">
@@ -125,6 +124,63 @@ network:
         - tu.ac.th
   version: 2
 $
+</pre>
+<pre>
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      macaddress: 00:11:22:33:44:55
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+        - 10.100.20.151/24
+      gateway4: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+  version: 2
+$
+</pre>
+<p>
+<pre>
+
+</pre>
+</details>
+<p>
+ในกรณีของ ubuntu 22.04 หรือใหม่กว่า ระบบ netplan เลิกใช้ข้อความ gateway4 ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์ในไฟล์ 00-installer-config.yaml ดังนี้ 
+<p>
+<pre>
+On host:
+$ sudo nano /etc/netplan/00-installer-config.yaml
+$ cat /etc/netplan/00-installer-config.yaml
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+        - 10.100.20.151/24
+      routes: 
+        - to: default
+          via: 10.100.20.1      
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+  version: 2
+</pre>
+<pre>
 </pre>
 <p>
 เนื้อหาของไฟล์ 00-installer-config.yaml ใหม่ข้างต้น มีความหมายดังนี้
