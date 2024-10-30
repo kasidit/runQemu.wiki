@@ -82,6 +82,8 @@ network:
     br0: 
       interfaces: [ ens3 ]
       macaddress: 1111
+addresses:
+        - 10.100.20.151/24
       parameters:
         stp: true
         forward-delay: 0
@@ -91,8 +93,7 @@ network:
       nameservers: 
         addresses: 
         - 8.8.8.8
-        search: 
-        - tu.ac.th
+        
   version: 2
 $
 </pre>
