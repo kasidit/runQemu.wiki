@@ -80,6 +80,7 @@ network:
       dhcp4: false
   bridges:
     br0: 
+      <b>macaddress: 00:37:70:67:ef:13</b>
       interfaces: [ ens3 ]
       parameters:
         stp: true
