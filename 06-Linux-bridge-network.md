@@ -250,7 +250,7 @@ numsmp="4"
 memsize="4G"
 imgloc=${HOME}/images
 isoloc=${HOME}/images
-imgfile="ubuntu2004qcow2.ovl"
+imgfile="ubuntu2204qcow2.ovl" # or ubuntu2004qcow2.ovl or any other guest OS images
 exeloc="/usr/bin"
 #
 sudo -b ${exeloc}/qemu-system-x86_64 \
