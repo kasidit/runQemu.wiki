@@ -82,8 +82,6 @@ network:
     br0: 
       interfaces: [ ens3 ]
       macaddress: 1111
-addresses:
-        - 10.100.20.151/24
       parameters:
         stp: true
         forward-delay: 0
