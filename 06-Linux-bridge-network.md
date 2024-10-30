@@ -108,30 +108,6 @@ network:
       dhcp4: false
   bridges:
     br0: 
-      interfaces: [ ens3 ]
-      parameters:
-        stp: true
-        forward-delay: 0
-      addresses:
-        - 10.100.20.151/24
-      routes: 
-        - to: default
-          via: 10.100.20.1      
-      nameservers: 
-        addresses: 
-        - 8.8.8.8
-        search: 
-        - tu.ac.th
-  version: 2
-$
-</pre>
-<pre>
-network:
-  ethernets:
-    ens3:
-      dhcp4: false
-  bridges:
-    br0: 
       macaddress: 00:11:22:33:44:55
       interfaces: [ ens3 ]
       parameters:
@@ -145,42 +121,6 @@ network:
         - 8.8.8.8
   version: 2
 $
-</pre>
-<p>
-<pre>
-
-</pre>
-</details>
-<p>
-ในกรณีของ ubuntu 22.04 หรือใหม่กว่า ระบบ netplan เลิกใช้ข้อความ gateway4 ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์ในไฟล์ 00-installer-config.yaml ดังนี้ 
-<p>
-<pre>
-On host:
-$ sudo nano /etc/netplan/00-installer-config.yaml
-$ cat /etc/netplan/00-installer-config.yaml
-# This is the network config written by 'subiquity'
-network:
-  ethernets:
-    ens3:
-      dhcp4: false
-  bridges:
-    br0: 
-      
-      interfaces: [ ens3 ]
-      parameters:
-        stp: true
-        forward-delay: 0
-      addresses:
-        - 10.100.20.151/24
-      routes: 
-        - to: default
-          via: 10.100.20.1      
-      nameservers: 
-        addresses: 
-        - 8.8.8.8
-  version: 2
-</pre>
-<pre>
 </pre>
 <p>
 เนื้อหาของไฟล์ 00-installer-config.yaml ใหม่ข้างต้น มีความหมายดังนี้
