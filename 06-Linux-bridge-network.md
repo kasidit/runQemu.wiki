@@ -81,7 +81,6 @@ network:
   bridges:
     br0: 
       interfaces: [ ens3 ]
-      macaddress: 1111
       parameters:
         stp: true
         forward-delay: 0
@@ -91,7 +90,6 @@ network:
       nameservers: 
         addresses: 
         - 8.8.8.8
-        
   version: 2
 $
 </pre>
