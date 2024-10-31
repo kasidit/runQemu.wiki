@@ -22,8 +22,17 @@ $
 <p>
 ในกรณีติดตั้งโดยใช้เอพีที ผู้อ่านสามารถใช้คำสั่งต่อไปนี้ <b>ข้อแนะนำ</b> เพื่อความรวดเร็วในการติดตั้งผู้เขียนขอแนะนำให้กำหนดค่า รีโพสิทอรี่ของอูบุนตูใน (repository) ในไฟล์ /etc/apt/sources.list ให้ใช้ “th.archive.ubuntu.com” 
 <p>
-ในกรณีที่ โฮสโอเอสของผู้อ่านคือระบบ อูบุนตู 20.04 ผู้อ่านสามารถใช้คำสั่งข้างล่าง (ในตัวอย่างคำสั่ง ผู้เขียนได้ติดตั้งเพจเกจของ libvirt และ virt-manager ด้วยเพื่อที่ผู้อ่านจะได้ใช้ได้เมื่อต้องการ ถ้าไม่ใช้ผู้อ่านสามารถติดตั้งเพียง qemu-kvm ได้) 
+ในกรณีที่ โฮสโอเอสของผู้อ่านคือระบบ อูบุนตู 22.04 ผู้อ่านสามารถใช้คำสั่งข้างล่าง  
 <p>
+<pre>
+$ sudo apt install qemu-system-x86
+$
+$ qemu-system-x86_64 --version
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.23)
+Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
+$
+</pre>
+สำหรับ Ubuntu 20.04 ใช้คำสั่ง 
 <pre>
 $ sudo apt update
 $ sudo apt install qemu-kvm 
@@ -34,15 +43,6 @@ $
 $ qemu-system-x86_64 --version
 QEMU emulator version 4.2.1 (Debian 1:4.2-3ubuntu6.18)
 Copyright (c) 2003-2019 Fabrice Bellard and the QEMU Project developers
-$
-</pre>
-สำหรับ Ubuntu 22.04 หรือใหม่กว่า ใช้คำสั่ง 
-<pre>
-$ sudo apt install qemu-system-x86
-$
-$ qemu-system-x86_64 --version
-QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.23)
-Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
 $
 </pre>
 <p>
