@@ -76,7 +76,7 @@ $ sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
 $ sudo apt-get install python3-venv python3-pip python-tomli sphinx
 $ sudo apt install ninja-build
 </pre>
-ในกรณีของ เวอร์ชั่น 9.1.0 ผู้อ่านต้องติดตั้ง package ต่อไปนี้
+ในกรณีของ เวอร์ชั่น 9.1.1 ผู้อ่านต้องติดตั้ง package ต่อไปนี้
 <pre>
 $ pip install sphinx-rtd-theme
 </pre>
