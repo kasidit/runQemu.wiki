@@ -5,33 +5,14 @@
 <p>
 <pre>
 $ sudo cat /etc/sudoers
-#
-# This file MUST be edited with the 'visudo' command as root.
-#
-# Please consider adding local content in /etc/sudoers.d/ instead of
-# directly modifying this file.
-#
-# See the man page for details on how to write a sudoers file.
-#
-Defaults        env_reset
-Defaults        mail_badpass
-Defaults        secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
-
 ... 
-ไม่เปลี่ยนแปลง ละไว้ไม่นำมาแสดงในที่นี้
-
-#User privilege specification
-root    ALL=(ALL:ALL) ALL
-#Members of the admin group may gain root privileges
-%admin ALL=(ALL) ALL
+(ไม่เปลี่ยนแปลง)
 
 #Allow members of group sudo to execute any command
 %sudo   ALL=(ALL:ALL) ALL
-
-openstack ALL=(ALL) NOPASSWD:ALL
-
-#See sudoers(5) for more information on "#include" directives:
-#includedir /etc/sudoers.d
+<b>openstack ALL=(ALL) NOPASSWD:ALL</b>
+... 
+(ไม่เปลี่ยนแปลง)
 $
 </pre>
 <p>
