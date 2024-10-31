@@ -258,6 +258,9 @@ $
 ผู้อ่านติดตั้งแพคเกจ genisoimage และใช้คำสั่ง genisoimage สร้างดิสค์อิมเมจแบบ ISO (สมมุติว่าชื่อ seed.iso) เพื่อบรรจุไฟล์ข้อกำหนดทั้งสาม ดังนี้
 <p>
 <pre>
+$
+$ sudo apt install genisoimage
+$
 $ genisoimage -output seed.img  -volid cidata -rational-rock -joliet my-user-data-v1 my-meta-data-v1 my-network-v1.cfg
 I: -input-charset not specified, using utf-8 (detected in locale settings)
 Total translation table size: 0
