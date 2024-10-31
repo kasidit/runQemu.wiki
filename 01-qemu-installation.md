@@ -55,6 +55,15 @@ QEMU emulator version 4.2.1 (Debian 1:4.2-3ubuntu6.18)
 Copyright (c) 2003-2019 Fabrice Bellard and the QEMU Project developers
 $
 </pre>
+สำหรับ Ubuntu 22.04 หรือใหม่กว่า ใช้คำสั่ง 
+<pre>
+$ sudo apt install qemu-system-x86
+$
+$ qemu-system-x86_64 --version
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.23)
+Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
+$
+</pre>
 <p>
 ผู้อ่านอาจติดตั้ง packages ต่อไปนี้เพิ่มเติม ถ้าต้องการใช้ libvirt utility 
 <p>
@@ -64,12 +73,15 @@ $ sudo apt install libvirt-daemon-system libvirt-clients \
            bridge-utils virtinst virt-manager
 $
 </pre>
+<detail>
+<summary>กด ในกรณีที่ติดตั้งบน Ubuntu 16.04</summary>
 <p>
 แต่ถ้าโฮสโอเอสของผู้อ่านคือระบบ อูบุนตู 16.04 ผู้อ่านสามารถใช้คำสั่ง 
 <pre>
 $ sudo apt-get update
 $ sudo apt-get install qemu-kvm libvirt-bin ubuntu-vm-builder 
 </pre>
+</detail>
 <p>
 <p>
 <h2>1.2 ติดตั้งคิวอีมูโดยคอมไพล์จากซอร์สโค้ด</h2>
@@ -77,16 +89,17 @@ $ sudo apt-get install qemu-kvm libvirt-bin ubuntu-vm-builder
 ในการคอมไพล์ซอร์สโค้ดและติดตั้งคิวอีมูนั้น ในขั้นแรกผู้ใช้จะต้องติดตั้งซอฟต์แวร์เพกเกจที่จำเป็นต้องมี (required packages) ได้แก่ git glib2.0-dev และ libfdt ดังนี้
 <p>
 <pre>
+$ sudo apt install gcc build-essential
 $ sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
-</pre>
-ในกรณีที่ผู้อ่านต้องการคอมไพล์และติดตั้งคิวอีมูเวอร์ชั่นสูงกว่า 4.1.0 (เช่นเวอร์ชั่น 6.1.0) ผู้อ่านอาจต้องติดตั้งเพจเกจ ninja-build
-<pre>
+$ sudo apt-get install python3-venv python3-pip python-tomli sphinx
 $ sudo apt install ninja-build
 </pre>
-ในกรณีของ เวอร์ชั่น 8.1.0 ผู้อ่านอาจต้องติดตั้ง package ต่อไปนี้
+ในกรณีของ เวอร์ชั่น 9.1.0 ผู้อ่านต้องติดตั้ง package ต่อไปนี้
 <pre>
-$ sudo apt-get install python3-venv
-$ sudo apt install python3-pip
+$ pip install sphinx-rtd-theme
+</pre>
+ในกรณีของ เวอร์ชั่น 8.1.0 ผู้อ่านต้องติดตั้ง package ต่อไปนี้
+<pre>
 $ export LC_ALL="en_US.UTF-8"
 $ export LC_CTYPE="en_US.UTF-8"
 $ sudo dpkg-reconfigure locales
@@ -106,22 +119,23 @@ $ sudo apt-get install git-email libaio-dev libbluetooth-dev \
 $
 </pre>
 <p>
-ขอให้ผู้อ่านดาวน์โหลด คิวอีมู ซอร์สโค้ด (source code) ของคิวอีมู เวอร์ชันที่ต้องการ จาก เว็บไซต์ https://www.qemu.org/download/ โดยใช้คำสั่งต่อไปนี้ (สมมุติว่าต้องการติดตั้งเวอร์ชั่น 6.1.0) 
+ขอให้ผู้อ่านดาวน์โหลด คิวอีมู ซอร์สโค้ด (source code) ของคิวอีมู เวอร์ชันที่ต้องการ จาก เว็บไซต์ https://www.qemu.org/download/ โดยใช้คำสั่งต่อไปนี้ (สมมุติว่าต้องการติดตั้งเวอร์ชั่น 9.1.1) 
 <pre>
-$ wget https://download.qemu.org/qemu-6.1.0.tar.xz
+$ wget https://download.qemu.org/qemu-9.1.1.tar.xz
 $ ls -l
--rw-rw-r-- 1 openstack openstack 111258808 Aug 24 20:03 qemu-6.1.0.tar.xz
-$ tar xvf qemu-4.1.0.tar.xz 
+-rw-rw-r-- 1 ubuntu ubuntu 132584840 Oct 27 00:53 qemu-9.1.1.tar.xz
+$
+$ tar xvf qemu-9.1.1.tar.xz
 $ ls -l
-drwxrwxr-x 61 openstack openstack      4096 Nov 15 08:09 qemu-6.1.0
--rw-rw-r--  1 openstack openstack 111258808 Aug 24 20:03 qemu-6.1.0.tar.xz
+drwxrwxr-x 60 ubuntu ubuntu      4096 Oct 21 12:41 qemu-9.1.1
+-rw-rw-r--  1 ubuntu ubuntu 132584840 Oct 27 00:53 qemu-9.1.1.tar.xz
 $
 </pre> 
 <p>
 ถัดไปผู้ใช้ต้องใช้คำสั่ง configure และ make และ make install เพื่อคอมไพล์และติดตั้งคิวอีมู เริ่มต้นขอให้ผู้อ่าน cd เข้าสู่ไดเรกทอรี่ qemu-6.1.0 และ สร้างไดเรกทอรี่ย่อย (subdirectory) ชื่อ build เพื่อเก็บออปเจคต์ (object) ไฟล์ และไฟล์ชั่วคราวที่ใช้ในการสร้างคิวอีมู และ cd เข้าสู่ไดเรกทอรี่ย่อย build เพื่อออกคำสั่ง configure เพื่อกำหนดค่าพารามีเตอร์ สำหรับการติดตั้ง
 <p>
 <pre>
-$ cd qemu-6.1.0
+$ cd qemu-9.1.1
 $ mkdir build
 $ cd build
 $ ../configure -h
