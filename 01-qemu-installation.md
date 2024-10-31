@@ -73,7 +73,7 @@ $ sudo apt install libvirt-daemon-system libvirt-clients \
            bridge-utils virtinst virt-manager
 $
 </pre>
-<detail>
+<details>
 <summary>กด ในกรณีที่ติดตั้งบน Ubuntu 16.04</summary>
 <p>
 แต่ถ้าโฮสโอเอสของผู้อ่านคือระบบ อูบุนตู 16.04 ผู้อ่านสามารถใช้คำสั่ง 
@@ -81,7 +81,7 @@ $
 $ sudo apt-get update
 $ sudo apt-get install qemu-kvm libvirt-bin ubuntu-vm-builder 
 </pre>
-</detail>
+</details>
 <p>
 <p>
 <h2>1.2 ติดตั้งคิวอีมูโดยคอมไพล์จากซอร์สโค้ด</h2>
