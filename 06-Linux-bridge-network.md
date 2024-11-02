@@ -146,8 +146,10 @@ network:
         stp: true
         forward-delay: 0
       addresses:
-        - 10.100.20.151/24
-      gateway4: 10.100.20.1
+      - 10.100.20.151/24
+      routes: 
+      - to: default
+        via: 10.100.20.1
       nameservers: 
         addresses: 
         - 8.8.8.8
@@ -184,7 +186,9 @@ network:
         forward-delay: 0
       addresses:
         - 10.100.20.151/24
-      gateway4: 10.100.20.1
+      routes: 
+      - to: default
+        via: 10.100.20.1
       nameservers: 
         addresses: 
         - 8.8.8.8
@@ -337,7 +341,7 @@ $ ./runQemu-on-br-network.sh
 อย่างไรก็ตามไม่ว่าจะเป็นกรณีใดข้างต้น หลังจากรันวีเอ็ม ผู้อ่านจะต้องใช้วีเอ็นซีคอนโซลเพื่อล็อกอินเข้าสู่วีเอ็ม (ซึ่งสามารถเข้าถึงที่ vnc endpoint 10.100.20.151:95) และกำหนดค่าไอพีให้กับวีเอ็ม ในตัวอย่างข้างล่าง 
 <p>
 <details>
-<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
+<summary>Click ในกรณีที่ Guest OS ของเครื่องวีเอ็มคือ Ubuntu 20.04</summary>
 <p>
 <pre>
 On vm: 
@@ -368,7 +372,7 @@ network:
 $ 
 </pre>
 </details>
-สำหรับ Ubuntu 22.04 <br>
+สำหรับ กรณีที่ Guest OS ของวีเอ็มคือ Ubuntu 22.04 <br>
 <p>
 <pre>
 On vm: 
