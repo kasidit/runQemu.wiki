@@ -244,11 +244,14 @@ $
 <pre> 
 $ ip addr
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+   link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 ...
 2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
+   link/ether <b>00:37:70:67:01:13</b> brd ff:ff:ff:ff:ff:ff
 ...
 x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+   link/ether <b>12:48:a8:1c:4b:e7</b> brd ff:ff:ff:ff:ff:ff
+   inet 10.100.20.151/24 brd 172.16.255.255 scope global br0
 ...
 </pre>
 <p>
@@ -405,6 +408,7 @@ network:
   version: 2
 $ 
 </pre>
+<b>จบกรณี Ubuntu 20.04</b>
 </details>
 <details>
 <summary>Click ในกรณีที่ Guest OS ของเครื่องวีเอ็มคือ Ubuntu 22.04</summary>
@@ -441,6 +445,7 @@ network:
   version: 2
 $ 
 </pre>
+<b>จบกรณี Ubuntu 22.04</b>
 </details>
 <p>
 ในคำสั่งข้างต้น ผู้อ่านจะกำหนดค่าไอพีแบบ static คือกำหนดให้การใช้ DHCP protocol เป็น false และกำหนดให้อินเตอร์เฟส ens3 มีค่าไอพีแอดเดรสเป็น 10.100.20.201/24 (ซึ่งเป็นไอพีที่อยู่ในซับเน็ตเดียวกันกับเครื่องโฮสต์) พร้อมทั้งกำหนดค่าเกตเวย์และเนมเซิร์ฟเวอร์ 
