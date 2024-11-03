@@ -392,7 +392,7 @@ sudo -b ${exeloc}/qemu-system-x86_64 \
      -boot c \
      -vnc :95 \
      -netdev type=tap,script=${HOME}/etc/qemu-ifup,downscript=${HOME}/etc/qemu-ifdown,id=hostnet10 \
-     -device virtio-net-pci,romfile=,netdev=hostnet10,mac=00:43:80:00:01:51
+     -device virtio-net-pci,romfile=,netdev=hostnet10,mac=<b>00:43:80:00:01:51</b>
 $
 </pre>
 <p>
@@ -440,12 +440,42 @@ network:
   version: 2
 $ 
 </pre>
+<p>
+ในคำสั่งข้างต้น ผู้อ่านจะกำหนดค่าไอพีแบบ static คือกำหนดให้การใช้ DHCP protocol เป็น false และกำหนดให้อินเตอร์เฟส ens3 มีค่าไอพีแอดเดรสเป็น 10.100.20.201/24 (ซึ่งเป็นไอพีที่อยู่ในซับเน็ตเดียวกันกับเครื่องโฮสต์) พร้อมทั้งกำหนดค่าเกตเวย์และเนมเซิร์ฟเวอร์ 
+<p>
+หลังจากนั้นในคำสั่งข้างล่าง ผู้อ่านจะออกคำสั่งให้เคอร์เนิลเปลี่ยนข้อมูลเน็ตเวิร์คสแตกให้เหมือนกับที่กำหนดในไฟล์ /etc/netplan/00-installer-config.yaml ซึ่งเมื่อผู้อ่านใช้คำสั่ง ip addr เช็คค่าไอพีแอดเดรสของอินเตอร์เฟสในวีเอ็ม ผู้อ่านจะพบว่าไอพีแอดเดรสของ ens3 คือ 10.100.20.201
+<p>
+<pre>
+$ <b>sudo netplan apply</b>
+$ 
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+...
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 00:43:80:00:01:51 brd ff:ff:ff:ff:ff:ff
+    inet <b>10.100.20.201/24</b> brd 10.100.20.255 scope global ens3
+...
+$
+</pre>
+<p>
+จากเครื่องโฮส 10.100.20.151 (หรือเครื่องคอมพิวเตอร์อื่นที่สามารถเข้าถึงสับเน็ต 10.100.20.0/24 ได้) ผู้อ่านสามารถใช้ ssh ล็อกอินเข้าสู่เครื่องวีเอ็มได้โดยตรงด้วยคำสั่ง 
+<p>
+<pre>
+$ ssh openstack@10.100.20.201
+</pre>
 <b>จบกรณี Ubuntu 20.04</b>
 </details>
 <details>
 <summary>Click ในกรณีที่ Guest OS ของเครื่องวีเอ็มคือ Ubuntu 22.04</summary>
 <p>
 สำหรับ กรณีที่ Guest OS ของวีเอ็มคือ Ubuntu 22.04 <br>
+<p>
+เมื่อใช้ Ubuntu 22.04 ระบบ netplan อาจกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/00-installer-config.yaml หรือไฟล์ 
+/etc/netplan/50-cloud-init.yaml (ระบบ cloud-init เป็นผู้กำหนด) 
+<p>
+<b>ในกรณีที่ 1</b> ที่ netplan ใช้ไฟล์ /etc/netplan/00-installer-config.yaml
 <p>
 <pre>
 On vm: 
@@ -477,8 +507,6 @@ network:
   version: 2
 $ 
 </pre>
-<b>จบกรณี Ubuntu 22.04</b>
-</details>
 <p>
 ในคำสั่งข้างต้น ผู้อ่านจะกำหนดค่าไอพีแบบ static คือกำหนดให้การใช้ DHCP protocol เป็น false และกำหนดให้อินเตอร์เฟส ens3 มีค่าไอพีแอดเดรสเป็น 10.100.20.201/24 (ซึ่งเป็นไอพีที่อยู่ในซับเน็ตเดียวกันกับเครื่องโฮสต์) พร้อมทั้งกำหนดค่าเกตเวย์และเนมเซิร์ฟเวอร์ 
 <p>
@@ -493,7 +521,7 @@ $ ip addr
     inet 127.0.0.1/8 scope host lo
 ...
 2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
-    link/ether 00:43:80:00:01:51 brd ff:ff:ff:ff:ff:ff
+    link/ether <b>00:43:80:00:01:51</b> brd ff:ff:ff:ff:ff:ff
     inet <b>10.100.20.201/24</b> brd 10.100.20.255 scope global ens3
 ...
 $
@@ -504,3 +532,28 @@ $
 <pre>
 $ ssh openstack@10.100.20.201
 </pre>
+<p>
+<b>ในกรณีที่ 2</b> ที่ netplan ใช้ไฟล์ /etc/netplan/50-cloud-init.yaml 
+<p>
+ข้อความดั้งเดิมในไฟล์ได้แก่
+<pre>
+$ sudo cat /etc/netplan/50-cloud-init.yaml 
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# <b>/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg</b> with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        ens3:
+            dhcp4: true
+    version: 2
+$ 
+</pre>
+ผู้อ่านจะต้องเปลี่ยนให้เป็น Static IP address คือ 
+<p>
+<pre>
+
+</pre>
+<b>จบกรณี Ubuntu 22.04</b>
+</details>
