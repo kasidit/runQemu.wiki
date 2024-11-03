@@ -13,7 +13,7 @@
 <p>
 <pre>
 $ sudo apt update
-$ sudo apt install bridge-utils ifupdown
+$ sudo apt install bridge-utils ifupdown net-tools
 </pre>
 หลังจากนั้น กำหนดให้ เครื่อง host สามารถส่งต่อ IPv4 Packet ได้ ด้วยการกำหนดค่าใน /etc/sysctl.conf 
 <pre>
