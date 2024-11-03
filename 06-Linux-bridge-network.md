@@ -92,17 +92,17 @@ $ ip addr
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 ...
 2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
-    link/ether 00:81:50:cf:03:11 brd ff:ff:ff:ff:ff:ff
+    link/ether <b>00:81:50:cf:03:11</b> brd ff:ff:ff:ff:ff:ff
 ...
 x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
-    link/ether 00:81:50:cf:03:11 brd ff:ff:ff:ff:ff:ff
+    link/ether <b>00:81:50:cf:03:11</b> brd ff:ff:ff:ff:ff:ff
     inet 10.100.20.151/24 brd 10.100.20.255 scope global br0
 ...
 </pre>
 <p>
 จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน
-แต่ขอให้ ผู้อ่านสังเกตุว่า ใน Ubuntu 20.04 Mac Address ของ br0 จะเป็นค่าเดียวกับ Mac address ของ ens3 ซึ่งไม่เป็นปัญหาเพราะ ens3 กลายเป็น Port 
-หนึ่งของ br0 switch แล้วและ Sys Admin ไม่สามารถกำหนดให้มันมี Ip Address สำหรับสื่อสารบนระบบเครือข่ายได้
+แต่ขอให้ ผู้อ่านสังเกตุว่า ใน Ubuntu 20.04 Mac Address ของ br0 จะเป็นค่าเดียวกับ Mac address ของ ens3 (<b>00:81:50:cf:03:11</b) 
+ซึ่งไม่เป็นปัญหาเพราะ ens3 กลายเป็น Port หนึ่งของ br0 switch แล้วและ Sys Admin ไม่สามารถกำหนดให้มันมี Ip Address สำหรับสื่อสารบนระบบเครือข่ายได้
 <p>
 <b>จบ กรณีของ Ubuntu 20.04 </b>
 </details>
@@ -198,39 +198,8 @@ $
 <li>กำหนดให้บริดจ์ br0 เป็นเน็ตเวิร์คอินเตอร์เฟสหลักสำหรับสื่อสารข้อมูลกับเน็ตเวิร์คเกตเวย์ของเครื่องโฮส และกำหนดค่าไอพีแอดเดรสของ br0 ให้เป็น 10.100.20.151 (แทน ens3)
 </ol>
 <p>
-<b>วิธีที่ 2:</b>
 <p>
-ผู้อ่านกำหนดค่า macaddress ในไฟล์ 00-installer-config.yaml ของ netplan ซึ่งในกรณีนี้ ผู้อ่านต้องเป็นผู้กำหนดค่าของ MAC Address เองและมั่นใจว่าไม่ซ้ำ
-กับของเครื่องอื่น ดังตัวอย่างต่อไปนี้
-<pre>
-On host:
-$ sudo nano /etc/netplan/00-installer-config.yaml
-$ cat /etc/netplan/00-installer-config.yaml
-...
-network:
-  ethernets:
-    ens3:
-      dhcp4: false
-  bridges:
-    br0: 
-      macaddress: 00:37:70:67:ef:13
-      interfaces: [ ens3 ]
-      parameters:
-        stp: true
-        forward-delay: 0
-      addresses:
-        - 10.100.20.151/24
-      routes: 
-      - to: default
-        via: 10.100.20.1
-      nameservers: 
-        addresses: 
-        - 8.8.8.8
-  version: 2
-$
-</pre>
-<p>
-หลังจากผู้อ่านดำเนินการตาม วิธีที่ 1 หรือ 2 ข้างต้นแล้ว 
+หลังจากผู้อ่านดำเนินการตาม <b>วิธีที่ 1 </b>ข้างต้นแล้ว 
 ผู้อ่านต้องออกคำสั่ง sudo netplan apply เพื่อปรับข้อกำหนดภายในของเคอร์เนิลให้ตรงกับข้อกำหนดในไฟล์ดังกล่าว
 <p>
 <pre>
@@ -257,6 +226,69 @@ x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group 
 <p>
 จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน 
 ขอให้สังเกตุว่า Mac Address ของ br0 และ ens3 จะไม่เหมือนกัน
+<b>จบวิธีที่ 1</b>
+<p>
+<b>วิธีที่ 2:</b>
+<p>
+ผู้อ่านกำหนดค่า macaddress ในไฟล์ 00-installer-config.yaml ของ netplan ซึ่งในกรณีนี้ ผู้อ่านต้องเป็นผู้กำหนดค่าของ MAC Address เองและมั่นใจว่าไม่ซ้ำ
+กับของเครื่องอื่น ดังตัวอย่างต่อไปนี้
+<pre>
+On host:
+$ sudo nano /etc/netplan/00-installer-config.yaml
+$ cat /etc/netplan/00-installer-config.yaml
+...
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      macaddress: <b>00:37:70:ef:ef:13</b>
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+        - 10.100.20.151/24
+      routes: 
+      - to: default
+        via: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+  version: 2
+$
+</pre>
+<p>
+หลังจากผู้อ่านดำเนินการตาม <b>วิธีที่ 2</b> ข้างต้นแล้ว 
+ผู้อ่านต้องออกคำสั่ง sudo netplan apply เพื่อปรับข้อกำหนดภายในของเคอร์เนิลให้ตรงกับข้อกำหนดในไฟล์ดังกล่าว
+<p>
+<pre>
+On host: 
+$ sudo netplan apply
+$
+</pre>
+<p>
+หลังจากนั้น ถ้าผู้อ่านออกคำสั่ง ip addr เพื่อแสดงรายการค่าไอพีแอดเดรสของอินเตอร์เฟสในเครื่องโฮส ผู้อ่านจะเห็นรายการดังนี้
+<p>
+<pre> 
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+   link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+...
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
+   link/ether <b>00:37:70:67:01:13</b> brd ff:ff:ff:ff:ff:ff
+...
+x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+   link/ether <b>00:37:70:ef:ef:13</b> brd ff:ff:ff:ff:ff:ff
+   inet 10.100.20.151/24 brd 172.16.255.255 scope global br0
+...
+</pre>
+<p>
+จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน 
+ขอให้สังเกตุว่า Mac Address ของ br0 และ ens3 จะไม่เหมือนกัน (<b>00:37:70:67:01:13</b> v.s. <b>00:37:70:ef:ef:13</b>)
+<b>จบวิธีที่ 2</b>
+<p>
 <b>จบ กรณีของ Ubuntu 22.04 </b>
 </details>
 <p>
