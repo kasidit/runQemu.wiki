@@ -24,12 +24,12 @@ net.ipv4.ip_forward = 1
 $ sudo sysctl -p 
 </pre> 
 <p>
-เนื่องจากระบบ อูบุนตู 20.04 และ 22.04 ใช้ netplan เพื่อกำหนดค่าไอพีแอดเดรสให้วีเอ็ม ซึ่งระบบ netplan สามารถใช้ลินุกซ์บริดจ์สร้างอุปกรณ์บริดจ์เสมือนขึ้นและเชื่อมต่ออินเตอร์เฟสเข้ากับบริดจ์เสมือนนี้ได้ 
-<p>
-ก่อนที่จะสร้างและกำหนดค่าบริดจ์เสมือนด้วย netplan ผู้อ่านสามารถเรียกดูเนื้อหาของไฟล์ /etc/netplan/00-installer-config.yaml ได้ดังนี้
+เนื่องจากระบบ อูบุนตู 20.04 และ 22.04 ใช้ netplan เพื่อกำหนดค่าไอพีแอดเดรสให้วีเอ็ม ซึ่งระบบ netplan สามารถใช้ลินุกซ์บริดจ์สร้างอุปกรณ์บริดจ์เสมือนขึ้นและเชื่อมต่ออินเตอร์เฟสเข้ากับบริดจ์เสมือนนี้ได้ ในคำอธิบายต่อไปนี้ผู้เขียนจะแยกคำอธิบายเป็น 2 กรณี คือกรณที่เครื่องโฮสต์รัน Ubuntu 20.04 และ 22.04 เนื่องจากทั้งสองใช้ netplan ต่างเวอร์ชั่นกันและมีความแตกต่างในรายละเอียดการกำหนดค่า Mac Address ให้แต่ bridge interfaces
 <p>
 <details>
 <summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
+<p>
+ก่อนที่จะสร้างและกำหนดค่าบริดจ์เสมือนด้วย netplan ผู้อ่านสามารถเรียกดูเนื้อหาของไฟล์ /etc/netplan/00-installer-config.yaml ได้ดังนี้
 <p>
 <pre>
 On host: 
@@ -49,34 +49,7 @@ network:
   version: 2
 $
 </pre>
-</details>
-<p>
-สำหรับ Ubuntu 22.04 <br>
-<pre>
-On host: 
-$ cat /etc/netplan/00-installer-config.yaml 
-...
-network:
-  ethernets:
-    ens3:
-      addresses:
-        - 10.100.20.151/24
-      routes: 
-        - to: default
-          via: 10.100.20.1
-      nameservers: 
-        addresses: 
-        - 8.8.8.8
-        search: 
-        - tu.ac.th
-  version: 2
-$
-</pre>
-<p>
 หลังจากนั้น ผู้อ่านสามารถเปลี่ยนเนื้อหาของไฟล์ให้เป็นดังต่อไปนี้ 
-<p>
-<details>
-<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
 <p>
 <pre>
 On host:
@@ -102,14 +75,75 @@ network:
   version: 2
 $
 </pre>
+หลังจากนั้น
+ผู้อ่านต้องออกคำสั่ง sudo netplan apply เพื่อปรับข้อกำหนดภายในของเคอร์เนิลให้ตรงกับข้อกำหนดในไฟล์ดังกล่าว
+<p>
+<pre>
+On host: 
+$ sudo netplan apply
+$
+</pre>
+<p>
+หลังจากนั้น ถ้าผู้อ่านออกคำสั่ง ip addr เพื่อแสดงรายการค่าไอพีแอดเดรสของอินเตอร์เฟสในเครื่องโฮส ผู้อ่านจะเห็นรายการดังนี้
+<p>
+<pre> 
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+...
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
+    link/ether 00:81:50:cf:03:11 brd ff:ff:ff:ff:ff:ff
+...
+x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 00:81:50:cf:03:11 brd ff:ff:ff:ff:ff:ff
+    inet 10.100.20.151/24 brd 10.100.20.255 scope global br0
+...
+</pre>
+<p>
+จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน
+แต่ขอให้ ผู้อ่านสังเกตุว่า ใน Ubuntu 20.04 Mac Address ของ br0 จะเป็นค่าเดียวกับ Mac address ของ ens3 ซึ่งไม่เป็นปัญหาเพราะ ens3 กลายเป็น Port 
+หนึ่งของ br0 switch แล้วและ Sys Admin ไม่สามารถกำหนดให้มันมี Ip Address สำหรับสื่อสารบนระบบเครือข่ายได้
+<p>
+<b>จบ กรณีของ Ubuntu 20.04 </b>
 </details>
 <p>
-ในกรณีของ ubuntu 22.04 หรือใหม่กว่า ระบบ netplan เลิกใช้ข้อความ gateway4: ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์โดยใช้ข้อความ routes: 
-แทน ดังที่จะได้แสดงในตัวอย่างต่อไป
+<details>
+<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 22.04 หรือใหม่กว่า</summary>
 <p>
-นอกจากนั้น ในกรณีที่ผู้อ่านจะกำหนดให้ Host OS ใช้ชื่อของลินุกซ์บริดจ์ (สมมุติว่าชื่อ br0) เป็นเน็ตเวิร์คอินเตอร์เฟสสำหรับสื่อสารข้อมูลในนระบบ LAN 
-ผู้อ่านต้องตรวจสอบให้มั่นใจว่าค่า MAC Address ของอินเตอร์เฟส br0 ไม่ซ้ำกับ MAC Address ของเน็ตเวิร์คอินเตอร์เฟสอื่นในระบบ LAN 
-(ถ้ามี MAC address ซ้ำจะทำให้เครื่อง Host ไม่สามารถสื่อสารกับเครื่องที่มี MAC address ซ้ำกับมันได้) 
+สำหรับเครื่องโฮสต์ที่ใช้ Ubuntu 22.04 ระบบจะกำหนดให้ ens3 มีค่า IP Address และ Network configuration เบื้องต้นดังนี้ 
+ขอให้ผู้อ่านสังเกตุว่า ระบบ netplan บน Ubuntu 22.04 เลิกใช้ข้อความคีย์เวิร์ด gateway4: ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์โดยใช้คีย์เวิร์ด routes: 
+แทน
+<pre>
+On host: 
+$ cat /etc/netplan/00-installer-config.yaml 
+...
+network:
+  ethernets:
+    ens3:
+      addresses:
+        - 10.100.20.151/24
+      routes: 
+        - to: default
+          via: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+        search: 
+        - tu.ac.th
+  version: 2
+$
+</pre>
+<p>
+นอกจากนั้น ระบบลินุกซ์บริดจ์ บน Ubuntu 22.04 จะกำหนดค่า Mac Address ของ Bridge Interfaces ใหม่โดยอ้างอิงค่าในไฟล์ /etc/machine-id และชื่อของ 
+Bridge Interface ที่ผู้ใช้กำหนด ยกตัวอย่างเช่น ในกรณีที่ผู้อ่านจะกำหนดให้ Host OS ใช้ชื่อของลินุกซ์บริดจ์ (สมมุติว่าชื่อ br0) ระบบลินุกซ์บริดจ์จะสร้าง Mac Address
+ใหม่ให้กับ br0 
+<p>
+การกำหนดค่าเช่นนี้ อาจทำให้เกิดปัญหาขึ้น ในกรณีที่ผู้ใช้ สร้างดิสค์อิมเมจของเครื่องโฮสต์โดยการ copy ดิสค์อิมเมจมาจากดิสค์อิมเมจเริ่มต้นเดียวกัน ซึ่งดิสค์อิมเมจเหล่านั้น
+จะมีค่า /etc/machine-id เหมือนกัน ซึ่งเมื่อผู้อ่านสร้าง Bridge Interface ที่มีชื่อเหมือนกัน เช่น br0 บนเครื่องโฮสค์เหล่านั้น จะส่งผลให้ระบบลินุกซ์บริดจ์สร้าง
+Mac Address ที่มีค่าเหมือนกันได้ 
+<p> 
+ด้วยเหตุนี้ เมื่อสร้าง Bridge Interfaces ผู้อ่านจึงต้องตรวจสอบให้มั่นใจว่าค่า MAC Address ของอินเตอร์เฟส (เช่น br0) ไม่ซ้ำกับ MAC Address 
+ของเน็ตเวิร์คอินเตอร์เฟสอื่นในระบบ LAN ซึ่งถ้ามี MAC address ซ้ำจะทำให้เครื่อง Host ไม่สามารถสื่อสารกับเครื่องที่มี MAC address ซ้ำกับมันได้ 
 <p>
 การป้องกันไม่ให้ระบบลินุกซ์บริดจ์กำหนดค่า MAC Address ของ br0 ซ้ำกับเครื่องโฮสต์หรือวีเอ็มอื่นในระบบ LAN มีสองวิธี
 <p>
@@ -213,15 +247,15 @@ $ ip addr
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 ...
 2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
-    link/ether 00:81:50:cf:03:11 brd ff:ff:ff:ff:ff:ff
 ...
 x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
-    link/ether 00:81:50:cf:03:11 brd ff:ff:ff:ff:ff:ff
-    inet 10.100.20.151/24 brd 10.100.20.255 scope global br0
 ...
 </pre>
 <p>
-จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน
+จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน 
+ขอให้สังเกตุว่า Mac Address ของ br0 และ ens3 จะไม่เหมือนกัน
+<b>จบ กรณีของ Ubuntu 22.04 </b>
+</details>
 <p>
 ผู้อ่าน สามารถใช้คำสั่ง brctl เพื่อจัดการ bridge network บนเครื่อง host และ
 <p>
