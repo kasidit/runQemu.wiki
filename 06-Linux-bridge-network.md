@@ -510,7 +510,7 @@ $
 <p>
 ในคำสั่งข้างต้น ผู้อ่านจะกำหนดค่าไอพีแบบ static คือกำหนดให้การใช้ DHCP protocol เป็น false และกำหนดให้อินเตอร์เฟส ens3 มีค่าไอพีแอดเดรสเป็น 10.100.20.201/24 (ซึ่งเป็นไอพีที่อยู่ในซับเน็ตเดียวกันกับเครื่องโฮสต์) พร้อมทั้งกำหนดค่าเกตเวย์และเนมเซิร์ฟเวอร์ 
 <p>
-หลังจากนั้นในคำสั่งข้างล่าง ผู้อ่านจะออกคำสั่งให้เคอร์เนิลเปลี่ยนข้อมูลเน็ตเวิร์คสแตกให้เหมือนกับที่กำหนดในไฟล์ /etc/netplan/00-installer-config.yaml ซึ่งเมื่อผู้อ่านใช้คำสั่ง ip addr เช็คค่าไอพีแอดเดรสของอินเตอร์เฟสในวีเอ็ม ผู้อ่านจะพบว่าไอพีแอดเดรสของ ens3 คือ 10.100.20.201
+หลังจากนั้นในคำสั่งข้างล่าง ผู้อ่านจะออกคำสั่งให้เคอร์เนิลเปลี่ยนข้อมูลเน็ตเวิร์คสแตกของเครื่องวีเอ็มให้เหมือนกับที่กำหนดในไฟล์ /etc/netplan/00-installer-config.yaml ซึ่งเมื่อผู้อ่านใช้คำสั่ง ip addr เช็คค่าไอพีแอดเดรสของอินเตอร์เฟสในวีเอ็ม ผู้อ่านจะพบว่าไอพีแอดเดรสของ ens3 คือ 10.100.20.201
 <p>
 <pre>
 $ <b>sudo netplan apply</b>
@@ -533,6 +533,8 @@ $
 $ ssh openstack@10.100.20.201
 </pre>
 <p>
+<b>จบกรณีที่ 1</b>
+<p>
 <b>ในกรณีที่ 2</b> ที่ netplan ใช้ไฟล์ /etc/netplan/50-cloud-init.yaml 
 <p>
 ข้อความดั้งเดิมในไฟล์ได้แก่
@@ -553,7 +555,58 @@ $
 ผู้อ่านจะต้องเปลี่ยนให้เป็น Static IP address คือ 
 <p>
 <pre>
-
+$
+$ sudo nano /etc/netplan/50-cloud-init.yaml 
+$ sudo cat /etc/netplan/50-cloud-init.yaml 
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        ens3:
+            dhcp4: false
+            addresses: 
+              - 10.100.20.201/24
+            routes: 
+              - to: default
+                via: 10.100.20.1 
+            nameservers:
+              addresses:
+                - 8.8.8.8
+    version: 2
 </pre>
+<p>
+ในคำสั่งข้างต้น ผู้อ่านจะกำหนดค่าไอพีแบบ static คือกำหนดให้การใช้ DHCP protocol เป็น false และกำหนดให้อินเตอร์เฟส ens3 มีค่าไอพีแอดเดรสเป็น 10.100.20.201/24 (ซึ่งเป็นไอพีที่อยู่ในซับเน็ตเดียวกันกับเครื่องโฮสต์) พร้อมทั้งกำหนดค่าเกตเวย์และเนมเซิร์ฟเวอร์ และหลังจากนั้น ผู้อ่านต้องรันคำสั่ง netplan apply เพื่อสั่งให้โอเอสกำหนดค่า IP Address 
+<p>
+<pre>
+$ sudo netplan apply
+</pre>
+<b>ตราบใดที่ผู้อ่านยังไม่ Reboot เครื่องวีเอ็ม</b> หลังจากรันคำสั่งข้างต้น เครื่องวีเอ็มจะมีค่า IP Address ตามที่ผู้อ่านกำหนดในไฟล์ /etc/netplan/50-cloud-init.yaml แต่เมื่อผู้อ่าน Reboot เครื่อง netplan จะเปลี่ยนค่าในไฟล์ /etc/netplan/50-cloud-init.yaml กลับไปเป็นค่าดั้งเดิมก่อนที่ผู้อ่านจะเปลี่ยนแปลง (ซึ่งอาจเป็นค่าที่ใช้ DHCP หรือ static IP address ที่ผู้อ่านกำหนดตอนติดตั้ง Linux บนดิสค์อิมเมจครั้งแรก) ดังนั้นผู้อ่านจะต้องออกคำสั่งต่อไปนี้เพื่อเปลี่ยนค่า /etc/netplan/50-cloud-init.yaml แบบถาวร 
+<p>
+<pre>
+$ ls /etc/cloud/cloud.cfg.d
+05_logging.cfg               90_dpkg.cfg               99-installer.cfg             README
+20-disable-cc-dpkg-grub.cfg  90-installer-network.cfg  curtin-preserve-sources.cfg
+$ 
+$ sudo nano /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+$ 
+$ cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+network: {config: disabled}
+$
+</pre>
+หลังจากนั้น ให้ Reboot เครื่องวีเอ็ม 
+<p>
+<pre>
+$ sudo reboot
+</pre>
+เสร็จแล้วให้ผู้อ่านลอง login ด้วยคำสั่ง 
+<p>
+<pre>
+$ ssh openstack@10.100.20.201
+</pre>
+<p>
+ก็จะสามารถ login เข้าสู่เครื่องวีเอ็มได้
 <b>จบกรณี Ubuntu 22.04</b>
 </details>
