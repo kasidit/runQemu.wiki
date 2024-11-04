@@ -112,7 +112,12 @@ x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group 
 <p>
 ก่อนอื่นใน Ubuntu 22.04 และ 24.04 ระบบที่ติดตั้งโฮสต์โอเอสอาจกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/00-installer-config.yaml หรือ 
 /etc/netplan/50-cloud-init.yaml ขึ้นอยู่กับซอฟต์แวร์ที่กำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่น ถ้า Ubuntu ใช้ระบบ subiquity มันจะกำหนดค่าในไฟล์ 
-/etc/netplan/00-installer-config.yaml แจ่ถ้าใช้ cloud-init มันจะกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/50-cloud-init.yaml
+/etc/netplan/00-installer-config.yaml แต่ถ้าใช้ cloud-init มันจะกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/50-cloud-init.yaml 
+ผู้อ่านสามารถตรวจสอบได้ว่า Ubuntu ใช้ไฟล์กำหนดเน็ตเวิร์คคอนฟิกูเรชั่นแบบใดโดยใช้คำสั่ง 
+<p>
+<pre>
+$ ls -l /etc/netplan
+</pre>
 <p>
 ในกรณีที่ระบบ Ubuntu ที่ผู้อ่านติดตั้งใช้ /etc/netplan/50-cloud-init.yaml ผู้อ่านจะต้อง modify ไฟล์นี้เพื่อกำหนดค่าให้เครื่องโฮสต์สร้าง bridge interfaces 
 แบบเดียวกับที่ทำบนกับไฟล์ /etc/netplan/00-installer-config.yaml ดังที่จะได้กล่าวถึงต่อไป แต่ในกรณีของ 50-cloud-init.yaml หลังจากที่เปลี่ยนแปลงค่าแล้ว
