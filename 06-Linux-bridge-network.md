@@ -110,6 +110,23 @@ x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group 
 <details>
 <summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 22.04 หรือ 24.04</summary>
 <p>
+ก่อนอื่นใน Ubuntu 22.04 และ 24.04 ระบบที่ติดตั้งโฮสต์โอเอสอาจกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/00-installer-config.yaml หรือ 
+/etc/netplan/50-cloud-init.yaml ขึ้นอยู่กับซอฟต์แวร์ที่กำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่น ถ้า Ubuntu ใช้ระบบ subiquity มันจะกำหนดค่าในไฟล์ 
+/etc/netplan/00-installer-config.yaml แจ่ถ้าใช้ cloud-init มันจะกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/50-cloud-init.yaml
+<p>
+ในกรณีที่ระบบ Ubuntu ที่ผู้อ่านติดตั้งใช้ /etc/netplan/50-cloud-init.yaml ผู้อ่านจะต้อง modify ไฟล์นี้เพื่อกำหนดค่าให้เครื่องโฮสต์สร้าง bridge interfaces 
+แบบเดียวกับที่ทำบนกับไฟล์ /etc/netplan/00-installer-config.yaml ดังที่จะได้กล่าวถึงต่อไป แต่ในกรณีของ 50-cloud-init.yaml หลังจากที่เปลี่ยนแปลงค่าแล้ว
+ผู้อ่านต่้องใช่คำสั่งต่อไปนี้ เพื่อป้องกันไม่ให้ net-cloud เปลี่ยนค่าเน็ตเวิร์คคอนฟิกูเรชั่นกลับเป็นของเดิมหลังจาก Reboot เครื่อง
+<p>
+<pre>
+$ sudo su
+# echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+# exit
+$
+</pre>
+<p>
+การเปลี่ยนแปลงต่อไปนี้จะทำเหมือนกัน ทั้งในไฟล์ /etc/netplan/00-installer-config.yaml และ /etc/netplan/50-cloud-init.yaml
+<p>
 สำหรับเครื่องโฮสต์ที่ใช้ Ubuntu 22.04/24.04 ระบบจะกำหนดให้ ens3 มีค่า IP Address และ Network configuration เบื้องต้นดังนี้ 
 ขอให้ผู้อ่านสังเกตุว่า ระบบ netplan บน Ubuntu 22.04/24.04 เลิกใช้ข้อความคีย์เวิร์ด gateway4: ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์โดยใช้คีย์เวิร์ด routes: 
 แทน
