@@ -612,10 +612,9 @@ $ ls /etc/cloud/cloud.cfg.d
 05_logging.cfg               90_dpkg.cfg               99-installer.cfg             README
 20-disable-cc-dpkg-grub.cfg  90-installer-network.cfg  curtin-preserve-sources.cfg
 $ 
-$ sudo nano /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
-$ 
-$ cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
-network: {config: disabled}
+$ sudo su
+# echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+# exit
 $
 </pre>
 หลังจากนั้น ให้ Reboot เครื่องวีเอ็ม 
