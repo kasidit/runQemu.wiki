@@ -140,7 +140,8 @@ $
 สำหรับรายละเอียดของการกำหนดค่า ผู้อ่านจะใช้วิธีการกำหนดค่าแบบเน็ตเวิร์คคอนฟิกุเรชันเวอร์ชันสองของระบบคลาวด์อินนิต ซึ่งกำหนดให้ใช้ซอฟต์แวร์เน็ตแพลน (netplan) ดังนั้นเกสท์โอเอสที่จะรันบนวีเอ็มวีเอ็มจะต้องใช้เน็ตแพลนซึ่งในกรณีที่ผู้อ่านใช้อูบุนตู เกสท์โอเอสก็ต้องเป็นอูบุนตูเวอร์ชันที่ใช้เนตแพลนเช่นเวอร์ชัน 20.04 แต่ถ้าผู้ใช้ต้องการใช้เกสท์โอเอสที่เป็นระบบอูบุนตูเวอน์ชั่นเก่าเช่นเวอร์ชัน 16.04 ผู้ใช้ก็จะต้องวิธีการกำหนดค่าเน็ตเวิร์คคอนฟิกุเรชันแบบอีเอ็นไอ (ENI) ซึ่งจะใช้ซอฟต์แวร์แพคเกจ ifupdown ซึ่งจะกำหนดค่าของระบบเครือข่ายในไฟล์ /etc/network/interfaces ผู้อ่านสามารถค้นหาข้อมูลเพิ่มเติมได้ที่ <a href="https://cloudinit.readthedocs.io/en/latest/topics/network-config.html">https://cloudinit.readthedocs.io/en/latest/topics/network-config.html</a>
 <p>
 <table><tr><td>
-<img hight=350 width=525 src="https://github.com/kasidit/runQemu/blob/master/documents/qemuBridgenetwork2.png">
+<img width="433" alt="Screen Shot 2567-11-05 at 17 34 40" src="https://github.com/user-attachments/assets/59a5e740-151c-468a-b3e6-2745c09a81fe">
+
 </td></tr><tr><td>
 ภาพที่ 1 
 </td></tr></table>
