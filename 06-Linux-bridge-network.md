@@ -344,7 +344,6 @@ commands:
 $ brctl show
 bridge name	bridge id		STP enabled	interfaces
 br0		8000.008150cf0311	yes		ens3
-virbr0		8000.52540064252e	yes		virbr0-nic
 </pre>
 <p>
 <h2>6.2 การกำหนดให้ คิวอีมู เชื่อมต่อและใช้งานลินุกซ์บริดจ์</h2>
