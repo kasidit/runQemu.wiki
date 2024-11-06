@@ -410,7 +410,7 @@ $
 <p>
 <pre>
 $ cd $HOME/images/cloud-images
-$ rm my-cicfg.img myvm1-v1.ovl
+$ <b>rm my-cicfg.img myvm1-v1.ovl</b>
 $ qemu-img create -F qcow2 -b focal-server-cloudimg-amd64.img -f qcow2 myvm1-v1.ovl 10G
 ...
 $
@@ -439,7 +439,7 @@ ssh_pwauth: true
 disable_root: false
 chpasswd:
   list: |
-     ubuntu:vasabilab
+     ubuntu:thammasat123
      foobar:barfoo
   expire: True
 $  
@@ -593,7 +593,7 @@ ssh_pwauth: false
 disable_root: false
 chpasswd:
   list: |
-     ubuntu:vasabilab
+     ubuntu:thammasat123
      foobar1:barfoo1
      foobar2:barfoo2
   expire: False
