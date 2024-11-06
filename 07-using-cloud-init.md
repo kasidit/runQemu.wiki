@@ -229,7 +229,7 @@ ssh_pwauth: true
 disable_root: false
 chpasswd:
   list: |
-     ubuntu:vasabilab
+     ubuntu:thammasat123
      foobar:barfoo
   expire: False
 $  
