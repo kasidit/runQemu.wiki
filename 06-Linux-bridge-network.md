@@ -137,7 +137,8 @@ $
 แทน
 <pre>
 On host: 
-$ cat /etc/netplan/00-installer-config.yaml 
+$
+$ sudo cat /etc/netplan/00-installer-config.yaml 
 ...
 network:
   ethernets:
@@ -154,6 +155,8 @@ network:
         - tu.ac.th
   version: 2
 $
+
+$ 
 </pre>
 <p>
 นอกจากนั้น ระบบลินุกซ์บริดจ์ บน Ubuntu 22.04 จะกำหนดค่า Mac Address ของ Bridge Interfaces ใหม่โดยอ้างอิงค่าในไฟล์ /etc/machine-id และชื่อของ 
@@ -188,8 +191,10 @@ $ sudo dbus-uuidgen --ensure=/etc/machine-id
 <p>
 <pre>
 On host:
-$ sudo nano /etc/netplan/00-installer-config.yaml
-$ cat /etc/netplan/00-installer-config.yaml
+$ sudo nano /etc/netplan/00-installer-config.yaml 
+$ sudo chmod 600 /etc/netplan/00-installer-config.yaml 
+$
+$ sudo cat /etc/netplan/00-installer-config.yaml
 ...
 network:
   ethernets:
@@ -257,7 +262,9 @@ x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group 
 <pre>
 On host:
 $ sudo nano /etc/netplan/00-installer-config.yaml
-$ cat /etc/netplan/00-installer-config.yaml
+$ sudo chmod 600 /etc/netplan/00-installer-config.yaml 
+$
+$ sudo cat /etc/netplan/00-installer-config.yaml
 ...
 network:
   ethernets:
@@ -509,6 +516,8 @@ network:
   version: 2
 $
 $ sudo nano /etc/netplan/00-installer-config.yaml
+$ sudo chmod 600 /etc/netplan/00-installer-config.yaml 
+$
 $ cat /etc/netplan/00-installer-config.yaml
 ...
 network:
@@ -578,6 +587,8 @@ $
 <pre>
 $
 $ sudo nano /etc/netplan/50-cloud-init.yaml 
+$ sudo chmod 600 /etc/netplan/50-cloud-init.yaml 
+$
 $ sudo cat /etc/netplan/50-cloud-init.yaml 
 # This file is generated from information provided by the datasource.  Changes
 # to it will not persist across an instance reboot.  To disable cloud-init's
