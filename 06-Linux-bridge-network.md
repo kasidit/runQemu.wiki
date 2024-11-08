@@ -165,8 +165,6 @@ network:
         - tu.ac.th
   version: 2
 $
-
-$ 
 </pre>
 <p>
 นอกจากนั้น ระบบลินุกซ์บริดจ์ บน Ubuntu 22.04 จะกำหนดค่า Mac Address ของ Bridge Interfaces ใหม่โดยอ้างอิงค่าในไฟล์ /etc/machine-id และชื่อของ 
