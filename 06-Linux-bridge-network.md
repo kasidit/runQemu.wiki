@@ -1,11 +1,15 @@
 # 06. การเชื่อมต่อ คิวอีมู เข้ากับ L2 Network ด้วยลินุกซ์บริดจ์
+
 <p>
 <table border="1">
 <tr>
-<td><a href="https://youtu.be/jY7wOifLaN4">วิดีโอประกอบคำอธิบาย ตอน 1</a></td>
+<td><a href="https://youtu.be/mR3dm4yhhUg">วิดีโอประกอบคำอธิบายสำหรับเครื่องโฮสต์ที่รัน Ubuntu 20.04</a></td>
 </tr>
 <tr>
-<td><a href="https://youtu.be/bdaGf11Fats">วิดีโอประกอบคำอธิบาย ตอน 2</a></td>
+<td><a href="https://youtu.be/jY7wOifLaN4">วิดีโอประกอบคำอธิบายสำหรับเครื่องโฮสต์ที่รัน Ubuntu 22.04 ตอน 1</a></td>
+</tr>
+<tr>
+<td><a href="https://youtu.be/bdaGf11Fats">วิดีโอประกอบคำอธิบายสำหรับเครื่องโฮสต์ที่รัน Ubuntu 22.04 ตอน 2</a></td>
 </tr>
 </table>
 <p>
