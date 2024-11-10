@@ -26,8 +26,8 @@ sudo -b ${exeloc}/qemu-system-x86_64 \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
      -boot c \
      -vnc :95 \
-     -net nic \
-     -net user,hostfwd=tcp::11022-:22,hostfwd=tcp::11080-:80
+     -netdev user,id=mynet0,hostfwd=tcp::11022-:22,hostfwd=tcp::11080-:80 \
+     -device virtio-net-pci,netdev=mynet0 
 $
 </pre>
 <p>
