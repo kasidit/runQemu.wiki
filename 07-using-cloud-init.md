@@ -81,11 +81,13 @@ $
 ในกรณีที่ผู้อ่านต้องการใช้ วีเอ็มดิสค์อิมเมจเวอร์ชั่นอื่นของ Ubuntu ผู้อ่านสามารถใช้คำสั่งต่อไปนี้
 <p>
 สำหรับ Ubuntu 22.04: 
-<p>
-<pre>
+<p> 
+โดยทั่วไปผู้อ่านจะใช้อิมเมจ jammy-server-cloudimg-amd64.img 
+<pre> 
 $ wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
 </pre>
-หรือ
+แต่ผู้อ่านอาจใช้อิมเมจ jammy-server-cloudimg-amd64-disk-kvm.img ซึ่งเป็นดิสค์อิมเมจที่ใช้ linux-kvm kernel ซึ่งเป็น kernel ซึ่ง
+มีข้อดีคือ เป็น kernel ที่ได้รับการ optimize ให้รันวีเอ็ม อย่างประสิทธิภาพ แต่มีข้อเสีย kernel module สำคัญบางอันจะขาดไป 
 <pre>
 $ wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img
 </pre>
