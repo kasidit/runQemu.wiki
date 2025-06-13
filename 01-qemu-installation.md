@@ -27,6 +27,18 @@ $
 <pre>
 $ sudo apt update
 $ sudo apt install qemu-system-x86
+$ sudo apt install pipewire-audio-client-libraries
+$
+$ qemu-system-x86_64 --version
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.23)
+Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
+$
+</pre>
+ในกรณีที่ โฮสโอเอสของผู้อ่านคือระบบ อูบุนตู 22.04 ผู้อ่านสามารถใช้คำสั่ง  
+<p>
+<pre>
+$ sudo apt update
+$ sudo apt install qemu-system-x86
 $
 $ qemu-system-x86_64 --version
 QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.23)
