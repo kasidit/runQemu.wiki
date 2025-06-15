@@ -170,7 +170,7 @@ $
 $ mkdir $HOME/qemu
 $
 $ ../configure --prefix=$HOME/qemu --target-list=x86_64-softmmu,x86_64-linux-user \
-               --enable-kvm 
+               --enable-kvm --disable-xen --disable-xen-pcipassthrough
 ...
 $
 $ make
