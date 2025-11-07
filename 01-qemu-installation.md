@@ -27,6 +27,7 @@ $
 <pre>
 $ sudo apt update
 $ sudo apt install qemu-system-x86
+$ sudo apt install pipewire pipewire-alsa pipewire-pulse
 $
 $ qemu-system-x86_64 --version
 QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.23)
