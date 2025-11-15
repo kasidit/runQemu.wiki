@@ -20,7 +20,7 @@ $
 </pre>
 <p>
 ผู้อ่านต้องเพิ่ม ubuntu ALL=(ALL) NOPASSWD:ALL เข้าไปในบรรทัดใต้ “# Allow members of group sudo to execute any command” และเซฟ (save) ไฟล์ 
-<details>
+</details>
 <p>
 
 ## 1 ติดตั้งคิวอีมูจากแพคเกจรีโพสิทอรี่ของอูบุนตู
