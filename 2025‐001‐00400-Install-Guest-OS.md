@@ -16,6 +16,12 @@
 <p>
 ในขั้นแรก ผู้อ่านต้องดาวน์โหลดไฟล์ iso image ของ ubuntu 24.04 มาจากเก็บใน images ไดเรกทอรี่ 
 <p>
+ในกรณีที่ใช้ระบบ OpenStack ของสาขา นศ​สามารถ download ได้จาก account localrepo บนเครื่อง 172.31.4.247 โดยใช้ password thammasat123
+<pre>
+$ cd $HOME/images
+$ scp localrepo@172.31.4.247:/home/localrepo/ubuntu-24.04.3-live-server-amd64.iso ubuntu-24.04.3-live-server-amd64.iso
+</pre>
+หรือจาก 
 <pre>
 $ cd $HOME/images
 $ wget https://releases.ubuntu.com/24.04.3/ubuntu-24.04.3-live-server-amd64.iso
