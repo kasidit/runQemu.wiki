@@ -51,33 +51,33 @@ $
 $ ./runQemu-on-base-qcow2-img.sh
 </pre>
 <p>
-หลังจากรันวีเอ็ม ผู้อ่านสามารถล็อกอินเข้าใช้งานวีเอ็มได้ด้วยโปรแกรมวีเอ็ซีไคลเอ้นท์ หรือโปรแกรม ssh ในกรณีที่ผู้อ่านจะล้อกอินทางไกลด้วยโปรแกรม ssh ผู้อ่านสามารถใช้คำสั่งข้างล่างจากเครื่องโอส 10.100.20.151 <b>หมายเหตุ:</b> จากการติดตั้งก่อนหน้าวีเอ็มเครื่องนี้มีบัญชีผู้ใช้ชื่อ openstack และชื่อเครื่องคือ openstack 
+หลังจากรันวีเอ็ม ผู้อ่านสามารถล็อกอินเข้าใช้งานวีเอ็มได้ด้วยโปรแกรมวีเอ็ซีไคลเอ้นท์ หรือโปรแกรม ssh ในกรณีที่ผู้อ่านจะล้อกอินทางไกลด้วยโปรแกรม ssh ผู้อ่านสามารถใช้คำสั่งข้างล่างจากเครื่องโอส 10.100.20.151 <b>หมายเหตุ:</b> จากการติดตั้งก่อนหน้าวีเอ็มเครื่องนี้มีบัญชีผู้ใช้ชื่อ ubuntu และชื่อเครื่องคือ vm1 
 <p>
-ในอันดับถัดไป ในกรณีที่ผู้อ่านต้องการเปลี่ยนชื่อวีเอ็ม (ถ้าไม่ต้องการเปลี่ยนชื่อผู้อ่านสามารถข้ามขั้นตอนนี้ไปได้) ผู้อ่านจะล็อกอินเข้าสู่เครื่องวีเอ็มจากเครื่องโฮสคอมพิวเตอร์ และใช้คำสั่งต่อไปนี้เพื่อเปลี่ยน hostname ของเครื่องจากชื่อ "openstack" ให้เป็น "vm"
+ในอันดับถัดไป ในกรณีที่ผู้อ่านต้องการเปลี่ยนชื่อวีเอ็ม (ถ้าไม่ต้องการเปลี่ยนชื่อผู้อ่านสามารถข้ามขั้นตอนนี้ไปได้) ผู้อ่านจะล็อกอินเข้าสู่เครื่องวีเอ็มจากเครื่องโฮสคอมพิวเตอร์ และใช้คำสั่งต่อไปนี้เพื่อเปลี่ยน hostname ของเครื่องจากชื่อ "vm1" ให้เป็น "vm2"
 <p>
 <pre>
-$ ssh openstack@localhost -p 11022
+$ ssh ubuntu@localhost -p 11022
 ...
-openstack$ 
-openstack$ sudo nano /etc/hosts
+ubuntu$ 
+ubuntu$ sudo nano /etc/hosts
 ...
-ให้เปลี่ยนชื่อวีเอ็มจาก openstack ให้เป็น "vm" ในไฟล์นี้ แล้ว save ไฟล์
+ให้เปลี่ยนชื่อวีเอ็มจาก vm1 ให้เป็น vm2 ในไฟล์นี้ แล้ว save ไฟล์
 ...
-openstack$ cat /etc/hosts
+ubuntu$ cat /etc/hosts
 127.0.0.1 localhost
-127.0.1.1 vm
+127.0.1.1 vm2
 ... ตัด ...
 ff00::0 ip6-mcastprefix
 ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
-openstack$
-openstack$ sudo nano /etc/hostname
+ubuntu$
+ubuntu$ sudo nano /etc/hostname
 ...
-ให้เปลี่ยนชื่อวีเอ็มจาก openstack ให้เป็น "vm" ในไฟล์นี้ แล้ว save ไฟล์
+ให้เปลี่ยนชื่อวีเอ็มจาก vm1 ให้เป็น vm2 ในไฟล์นี้ แล้ว save ไฟล์
 ...
-openstack$ cat /etc/hostname
+ubuntu$ cat /etc/hostname
 vm
-openstack$ sudo reboot
+ubuntu$ sudo reboot
 Connection to localhost closed by remote host.
 Connection to localhost closed.
 $ 
@@ -108,7 +108,7 @@ $
 <p>
 <pre>
 On host: 
-$ ssh openstack@localhost -p 11022
+$ ssh ubuntu@localhost -p 11022
 ...
 On vm:
 vm$ $ ip address
