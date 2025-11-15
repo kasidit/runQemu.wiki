@@ -53,6 +53,7 @@ $ ls -l /etc/netplan
 </pre>
 <p>
 ในเครื่องวีเอ็มที่สร้างขึ้นโดยระบบ OpenStack การกำหนดค่าจะอยู่ในไฟล์ /etc/netplan/50-cloud-init.yaml
+(<b>ในตัวอย่างข้างล่างค่า Mac Address ของวีเอ็มของ นศ อาจต่างจากนี้</b>)
 <p>
 <pre>
 On host: 
@@ -208,3 +209,25 @@ $
 </pre>
 <p>
 เราจะกำหนดให้ qemu เรียกใช้ script เหล่านี้ในตอนต่อไป
+
+## 3 กำหนดค่า Allowed Pairs ใน OpenStack
+เนื่องจาก ใน OpenStack ในกรณีที่ผู้อ่านต้องการรันวีเอ็มายในวีเอ็ม วีเอ็มที่อยู่ภายในจะส่ง packets ซึ่งมีค่า IP address และ Mac Address 
+ของวีเอ็มาภายในผ่าน NIC ของวีเอ็มภายนอก ซึ่งปกติแล้ว OpenStack Neutron จะไม่ยอมให้วีเอ็มส่งหรือรับข้อมูล ที่มี IP Address และ Mac Address 
+ไม่ตรงกับค่าที่ Assign ให้กับ NIC ของวีเอ็มนั้น ดังนั้นตามปกติแล้ววีเอ็มภายนอกจะไม่ส่งหรือรับข้อมูลต่อให้วีเอ็มภายใน 
+<p>
+แต่ OpenStack อนุญาตให้ผู้ใช้ทำเช่นนั้นได้ โดยผู้ใช้ต้องกำหนดค่าคู่ของ IP address และ Mac Address ของวีเอ็มภายในแล้ว แจ้งให้ OpenStack Neutron
+ทราบและกำหนดค่าไว้ในรายการ Allowed Pairs ของวีเอ็มภายนอก โดยมีขั้นตอนดังต่อไปนี้
+<ol>
+  <li> กด Instance Name "vm0384" <br><p>
+<img width="800" height="400" alt="Screen Shot 2568-11-16 at 03 07 05" src="https://github.com/user-attachments/assets/043f3621-64d6-4838-90b9-dcdc36904eb5" />
+r>
+  <li> เลือก Tab interface และเลือก name (ae92325e-5f44) ในภาพ<br><p>
+<img width="800" height="400" alt="Screen Shot 2568-11-16 at 03 09 47" src="https://github.com/user-attachments/assets/a455cf5b-76df-4fa6-847c-18a371f65e02" />
+  <li> ให้สังเกตว่า tab ด้ายซ้ายเปลี่ยนเป็น network แลมี tab Allowed Pairs กด "Add Allowed Address Pair"<br><p>
+<img width="800" height="400" alt="Screen Shot 2568-11-16 at 03 14 17" src="https://github.com/user-attachments/assets/0a0e9ebb-ca3d-4c15-9616-41408b9a5bb5" />
+  <li> กำหนดค่า Fixed IP Address และ Mac Address ของวีเอ็มที่ นศ​จะสร้างขึ้น (ในตอนถัดไป) โดย นศ สามารถกำหนดค่าเหล่านี้ได้ได้เอง กด Submit<br><p>
+<img width="738" height="304" alt="Screen Shot 2568-11-16 at 03 19 05" src="https://github.com/user-attachments/assets/2fe41a65-0aef-49a9-b135-296fa4f931fb" />
+  <li> ได้ค่า Allowed Pair ดังภาพ (ตัวอย่าง)
+<img width="871" height="434" alt="Screen Shot 2568-11-16 at 03 25 27" src="https://github.com/user-attachments/assets/83d3a31f-7304-419a-8b0d-3ec394c18765" />
+</ol>
+ผู้อ่านต้องจำค่า Allowed Pair นี้เพื่อใช้กำหนดให้กับวีเอ็มภายใน
