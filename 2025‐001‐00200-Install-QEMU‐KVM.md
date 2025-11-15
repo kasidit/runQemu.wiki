@@ -1,7 +1,10 @@
 # การติดตั้งคิวอีมู
 ผู้อ่านสามารถติดตั้ง คิวอีมู ได้สองวิธีได้แก่ 1) ติดตั้งโดยใช้ซอฟต์แวร์เอพีที (apt utility) และ 2) ติดตั้งโดยการคอมไพล์จากซอร์สโค้ด ซึ่งผู้เขียนจะแสดงการติดตั้งทั้งสองวิธีในตอนนี้ 
 
-สมมุติว่า account ของผู้ใช้คือ openstack ถ้า account นี้ไม่ได้สามรถใช้ sudo โดยไม่ต้องป้อน password ได้อยู่แล้วให้ทำดังนี้ กำหนดค่าในไฟล์ /etc/sudoers 
+ถ้าผู้อ่านสร้าง VM บน OpenStack และกำหนดให้ account ubuntu สามารถใช้ sudo โดยไม่ต้องใส่พาสเวิร์ดแล้วก็ข้ามไปหัวข้อการติดตั้งได้เลย
+<details>
+<summary>ถ้าไม่ได้กำหนดไว้ กดเพื่อดูวิธีการเปลี่ยน /etc/sudoers เพื่อทำดังกล่าว</summary>
+สมมุติว่า account ของผู้ใช้คือ ubuntu ถ้า account นี้ไม่ได้สามรถใช้ sudo โดยไม่ต้องป้อน password ได้อยู่แล้วให้ทำดังนี้ กำหนดค่าในไฟล์ /etc/sudoers 
 <p>
 <pre>
 $ sudo cat /etc/sudoers
@@ -10,15 +13,17 @@ $ sudo cat /etc/sudoers
 
 #Allow members of group sudo to execute any command
 %sudo   ALL=(ALL:ALL) ALL
-<b>openstack ALL=(ALL) NOPASSWD:ALL</b>
+<b>ubuntu ALL=(ALL) NOPASSWD:ALL</b>
 ... 
 (ไม่เปลี่ยนแปลง)
 $
 </pre>
 <p>
-ผู้อ่านต้องเพิ่ม openstack ALL=(ALL) NOPASSWD:ALL เข้าไปในบรรทัดใต้ “# Allow members of group sudo to execute any command” และเซฟ (save) ไฟล์ 
+ผู้อ่านต้องเพิ่ม ubuntu ALL=(ALL) NOPASSWD:ALL เข้าไปในบรรทัดใต้ “# Allow members of group sudo to execute any command” และเซฟ (save) ไฟล์ 
+<details>
 <p>
-<h2>1.1 ติดตั้งคิวอีมูจากแพคเกจรีโพสิทอรี่ของอูบุนตู</h2>
+
+## 1 ติดตั้งคิวอีมูจากแพคเกจรีโพสิทอรี่ของอูบุนตู
 <p>
 ในกรณีติดตั้งโดยใช้เอพีที ผู้อ่านสามารถใช้คำสั่งต่อไปนี้ <b>ข้อแนะนำ</b> เพื่อความรวดเร็วในการติดตั้งผู้เขียนขอแนะนำให้กำหนดค่า รีโพสิทอรี่ของอูบุนตูใน (repository) ในไฟล์ /etc/apt/sources.list ให้ใช้ “th.archive.ubuntu.com” 
 <p>
@@ -35,7 +40,8 @@ Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
 $
 </pre>
 <p>
-<h2>1.2 ติดตั้งคิวอีมูโดยคอมไพล์จากซอร์สโค้ด</h2>
+
+## 2 ติดตั้งคิวอีมูโดยคอมไพล์จากซอร์สโค้ด
 <p>
 ในการคอมไพล์ซอร์สโค้ดและติดตั้งคิวอีมูนั้น ในขั้นแรกผู้ใช้จะต้องติดตั้งซอฟต์แวร์เพกเกจที่จำเป็นต้องมี (required packages) ได้แก่ git glib2.0-dev และ libfdt ดังนี้
 <p>
