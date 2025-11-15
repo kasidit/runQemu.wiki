@@ -1,0 +1,354 @@
+# ติดตั้งลินุกซ์บริดจ์ สร้างบริดจ์เสมือน br0 บนเครื่องโฮสต์
+
+<p>
+ในกรณีที่ผู้อ่านต้องการเข้าถึงวีเอ็มจากระบบเครือข่ายได้และต้องการให้วีเอ็มมีค่าไอพีแอดเดรสที่อยู่ในระบบเครือข่ายเลเยอร์สอง (L2) เดียวกันกับเครื่องโฮสต์ (10.100.20.151) ผู้อ่าน สามารถกำหนดให้วีเอ็มใช้ระบบเครือข่ายแบบลินุกซ์บริดจ์ (Linux Bridge) ซึ่งมีลักษณะการเชื่อมต่อระหว่างวีเอ็มกับระบบเครือข่ายภายนอกดังภาพที่ 1 ระบบเครือข่ายแบบลินุกซ์บริดจ์เป็นระบบเครือข่ายภายในของระบบปฏิบัติการลินุกซ์ที่อนุญาตให้ผู้ใช้สร้างบริดจ์เสมือนที่ใช้เชื่อมต่อวีเอ็มภายในระบบลินุกซ์ ซึ่งผู้อ่านสามารถเชื่อมต่อเครื่องโฮสต์เข้ากับลินุกซ์บริดจได้ด้วย ซึ่งจะส่งผลให้เครื่องโฮสต์และวีเอ็มภายในโฮสต์ใช้งานระบบเครือข่ายและซับเน็ตเดียวกัน ในภาพ 1 สมมุติว่าเราสร้างบริดจ์ชื่อ br0 ซึ่งจะเชื่อมต่อกับเน็ตเวิร์คอินเตอร์เฟส ens3 ของเครื่องโฮสต์เพื่อติดต่อสื่อสารกับระบบเครือข่ายภายนอกและ เชื่อมต่อกับเครื่องโฮสต์ที่มีไอพีคือ 10.100.20.151 และเครื่องวีเอ็มที่มีค่าไอพีคือ 10.100.20.201
+<p>
+<table><tr><td>
+<img hight=350 width=525 src="https://github.com/kasidit/runQemu/blob/master/documents/qemuBridgenetwork2.png">
+</td></tr><tr><td>
+ภาพที่ 1 
+</td></tr></table>
+
+<p>
+บนเครื่อง host 10.100.20.151 ผู้เขียนจะใช้คำสั่งต่อไปนี้เพื่อติดตั้ง bridge util tool และ ifupdown แพคเกจ 
+<p>
+<pre>
+$ sudo apt update
+$ sudo apt install bridge-utils ifupdown net-tools
+</pre>
+หลังจากนั้น กำหนดให้ เครื่อง host สามารถส่งต่อ IPv4 Packet ได้ ด้วยการกำหนดค่าใน /etc/sysctl.conf 
+<pre>
+$ sudo nano /etc/sysctl.conf
+...เปลี่ยนบรรทัดนี้ดังข้างล่าง
+net.ipv4.ip_forward = 1
+...save ไฟล์
+$ sudo sysctl -p 
+</pre> 
+<p>
+เนื่องจากระบบ อูบุนตู 20.04 และ 22.04/24.04 ใช้ netplan เพื่อกำหนดค่าไอพีแอดเดรสให้วีเอ็ม ซึ่งระบบ netplan สามารถใช้ลินุกซ์บริดจ์สร้างอุปกรณ์บริดจ์เสมือนขึ้นและเชื่อมต่ออินเตอร์เฟสเข้ากับบริดจ์เสมือนนี้ได้ ในคำอธิบายต่อไปนี้ผู้เขียนจะแยกคำอธิบายเป็น 2 กรณี คือกรณที่เครื่องโฮสต์รัน Ubuntu 20.04 และ 22.04 เนื่องจากทั้งสองใช้ netplan ต่างเวอร์ชั่นกันและมีความแตกต่างในรายละเอียดการกำหนดค่า Mac Address ให้แต่ bridge interfaces
+<p>
+<details>
+<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 20.04</summary>
+<p>
+ก่อนที่จะสร้างและกำหนดค่าบริดจ์เสมือนด้วย netplan ผู้อ่านสามารถเรียกดูเนื้อหาของไฟล์ /etc/netplan/00-installer-config.yaml ได้ดังนี้
+<p>
+<pre>
+On host: 
+$ cat /etc/netplan/00-installer-config.yaml 
+...
+network:
+  ethernets:
+    ens3:
+      addresses:
+        - 10.100.20.151/24
+      gateway4: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+        search: 
+        - tu.ac.th
+  version: 2
+$
+</pre>
+หลังจากนั้น ผู้อ่านสามารถเปลี่ยนเนื้อหาของไฟล์ให้เป็นดังต่อไปนี้ 
+<p>
+<pre>
+On host:
+$ sudo nano /etc/netplan/00-installer-config.yaml
+$ cat /etc/netplan/00-installer-config.yaml
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+        - 10.100.20.151/24
+      gateway4: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+  version: 2
+$
+</pre>
+หลังจากนั้น
+ผู้อ่านต้องออกคำสั่ง sudo netplan apply เพื่อปรับข้อกำหนดภายในของเคอร์เนิลให้ตรงกับข้อกำหนดในไฟล์ดังกล่าว
+<p>
+<pre>
+On host: 
+$ sudo netplan apply
+$
+</pre>
+<p>
+หลังจากนั้น ถ้าผู้อ่านออกคำสั่ง ip addr เพื่อแสดงรายการค่าไอพีแอดเดรสของอินเตอร์เฟสในเครื่องโฮส ผู้อ่านจะเห็นรายการดังนี้
+<p>
+<pre> 
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+...
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
+    link/ether <b>00:81:50:cf:03:11</b> brd ff:ff:ff:ff:ff:ff
+...
+x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether <b>00:81:50:cf:03:11</b> brd ff:ff:ff:ff:ff:ff
+    inet 10.100.20.151/24 brd 10.100.20.255 scope global br0
+...
+</pre>
+<p>
+จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน
+แต่ขอให้ ผู้อ่านสังเกตุว่า ใน Ubuntu 20.04 Mac Address ของ br0 จะเป็นค่าเดียวกับ Mac address ของ ens3 (<b>00:81:50:cf:03:11</b) 
+ซึ่งไม่เป็นปัญหาเพราะ ens3 กลายเป็น Port หนึ่งของ br0 switch แล้วและ Sys Admin ไม่สามารถกำหนดให้มันมี Ip Address สำหรับสื่อสารบนระบบเครือข่ายได้
+<p>
+<b>จบ กรณีของ Ubuntu 20.04 </b>
+</details>
+<p>
+<details>
+<summary>Click ในกรณีที่ OS ของเครื่องโฮสต์คือ Ubuntu 22.04 หรือ 24.04</summary>
+<p>
+ก่อนอื่นใน Ubuntu 22.04 และ 24.04 ระบบที่ติดตั้งโฮสต์โอเอสอาจกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/00-installer-config.yaml หรือ 
+/etc/netplan/50-cloud-init.yaml ขึ้นอยู่กับซอฟต์แวร์ที่กำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่น ถ้า Ubuntu ใช้ระบบ subiquity มันจะกำหนดค่าในไฟล์ 
+/etc/netplan/00-installer-config.yaml แต่ถ้าใช้ cloud-init มันจะกำหนดค่าเน็ตเวิร์คคอนฟิกูเรชั่นในไฟล์ /etc/netplan/50-cloud-init.yaml 
+ผู้อ่านสามารถตรวจสอบได้ว่า Ubuntu ใช้ไฟล์กำหนดเน็ตเวิร์คคอนฟิกูเรชั่นแบบใดโดยใช้คำสั่ง 
+<p>
+<pre>
+$ ls -l /etc/netplan
+</pre>
+<p>
+ในกรณีที่ระบบ Ubuntu ที่ผู้อ่านติดตั้งใช้ /etc/netplan/50-cloud-init.yaml ผู้อ่านจะต้อง modify ไฟล์นี้เพื่อกำหนดค่าให้เครื่องโฮสต์สร้าง bridge interfaces 
+แบบเดียวกับที่ทำบนกับไฟล์ /etc/netplan/00-installer-config.yaml ดังที่จะได้กล่าวถึงต่อไป แต่ในกรณีของ 50-cloud-init.yaml หลังจากที่เปลี่ยนแปลงค่าแล้ว
+ผู้อ่านต่้องใช่คำสั่งต่อไปนี้ เพื่อป้องกันไม่ให้ net-cloud เปลี่ยนค่าเน็ตเวิร์คคอนฟิกูเรชั่นกลับเป็นของเดิมหลังจาก Reboot เครื่อง
+<p>
+<pre>
+$ sudo su
+# echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+# exit
+$
+</pre>
+<p>
+การเปลี่ยนแปลงต่อไปนี้จะทำเหมือนกัน ทั้งในไฟล์ /etc/netplan/00-installer-config.yaml และ /etc/netplan/50-cloud-init.yaml
+<p>
+สำหรับเครื่องโฮสต์ที่ใช้ Ubuntu 22.04/24.04 ระบบจะกำหนดให้ ens3 มีค่า IP Address และ Network configuration เบื้องต้นดังนี้ 
+ขอให้ผู้อ่านสังเกตุว่า ระบบ netplan บน Ubuntu 22.04/24.04 เลิกใช้ข้อความคีย์เวิร์ด gateway4: ผู้อ่านต้องกำหนดค่า IP ของเร้าเตอร์เกตุเวย์โดยใช้คีย์เวิร์ด routes: 
+แทน
+<pre>
+On host: 
+$
+$ sudo cat /etc/netplan/00-installer-config.yaml 
+...
+network:
+  ethernets:
+    ens3:
+      addresses:
+        - 10.100.20.151/24
+      routes: 
+        - to: default
+          via: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+        search: 
+        - tu.ac.th
+  version: 2
+$
+</pre>
+<p>
+นอกจากนั้น ระบบลินุกซ์บริดจ์ บน Ubuntu 22.04 จะกำหนดค่า Mac Address ของ Bridge Interfaces ใหม่โดยอ้างอิงค่าในไฟล์ /etc/machine-id และชื่อของ 
+Bridge Interface ที่ผู้ใช้กำหนด ยกตัวอย่างเช่น ในกรณีที่ผู้อ่านจะกำหนดให้ Host OS ใช้ชื่อของลินุกซ์บริดจ์ (สมมุติว่าชื่อ br0) ระบบลินุกซ์บริดจ์จะสร้าง Mac Address
+ใหม่ให้กับ br0 
+<p>
+การกำหนดค่าเช่นนี้ อาจทำให้เกิดปัญหาขึ้น ในกรณีที่ผู้ใช้ สร้างดิสค์อิมเมจของเครื่องโฮสต์โดยการ copy ดิสค์อิมเมจมาจากดิสค์อิมเมจเริ่มต้นเดียวกัน ซึ่งดิสค์อิมเมจเหล่านั้น
+จะมีค่า /etc/machine-id เหมือนกัน ซึ่งเมื่อผู้อ่านสร้าง Bridge Interface ที่มีชื่อเหมือนกัน เช่น br0 บนเครื่องโฮสค์เหล่านั้น จะส่งผลให้ระบบลินุกซ์บริดจ์สร้าง
+Mac Address ที่มีค่าเหมือนกันได้ 
+<p> 
+ด้วยเหตุนี้ เมื่อสร้าง Bridge Interfaces ผู้อ่านจึงต้องตรวจสอบให้มั่นใจว่าค่า MAC Address ของอินเตอร์เฟส (เช่น br0) ไม่ซ้ำกับ MAC Address 
+ของเน็ตเวิร์คอินเตอร์เฟสอื่นในระบบ LAN ซึ่งถ้ามี MAC address ซ้ำจะทำให้เครื่อง Host ไม่สามารถสื่อสารกับเครื่องที่มี MAC address ซ้ำกับมันได้ 
+<p>
+การป้องกันไม่ให้ระบบลินุกซ์บริดจ์กำหนดค่า MAC Address ของ br0 ซ้ำกับเครื่องโฮสต์หรือวีเอ็มอื่นในระบบ LAN มีสองวิธี
+<p>
+<b>วิธีที่ 1:</b>
+<p>
+ในกรณีที่ผู้อ่านต้องการให้ระบบลินุกซ์บริดจ์กำหนดค่า MAC Address ให้กับ br0 โดยอัตโนมัติ ระบบลินุกซ์บริดจะพิจารณากำหนดค่า MAC Address โดยใช้
+ชื่อของลินุกซ์บริดจ์อินเตอร์เฟสและค่าในไฟล์ /etc/machine-id ถ้าเครื่องโฮสต์สองเครื่องใดๆมีค่า /etc/machine-id เท่ากันและใช้ชื่อลินุกซ์บริดจ์อินเตอร์เฟส
+เท่ากับ br0 เหมือนกัน ระบบลินุกซ์บริดจ์จะกำหนดให้ MAC Address ของ br0 บนทั้งสองเครื่องเหมือนกัน (สถานะการณ์นี้สามารถเกิดได้ถ้าผู้อ่านสร้างเครื่องโฮสต์
+โดยการ Clone ดิสค์อิมเมจจากโฮสต์เครื่องหนึ่งมายังอีกเครื่องหนึ่ง) ดังนั้นผู้อ่านสามารถป้องกันสถานะการณ์นี้ได้โดยการลบไฟล์ /etc/machine-id นี้แล้วสร้างใหม่
+พร้อมทั้งกำหนดค่าตัวเลข Random Number ให้กับไฟล์นี้
+<pre>
+$ sudo rm /etc/machine-id
+$ sudo dbus-uuidgen --ensure=/etc/machine-id
+</pre>
+ผู้อ่านต้องตรวจสอบด้วยว่า Host OS มีไฟล์ /var/lib/dbus/machine-id หรือไม่ ถ้ามี ค่าของไฟล์ /etc/machine-id และ /var/lib/dbus/machine-id 
+จะต้องเหมือนกัน (ใน Ubuntu 22.04 ไฟล์ /var/lib/dbus/machine-id คือ Symbolic link ไปที่ /etc/machine-id) (จากการทดสอบชองผู้เขียน 
+ในช่วงเดือน ตุลาคม 2567 ระบบลินุกซ์บริดจ์จำเป็นต้องอ้างอิงไฟล์ /etc/machine-id นี้จึงจะปฏิบัติงานได้)
+<p>
+หลังจากนั้น กำหนดค่าในไฟล์ 00-installer-config.yaml ดังต่อไปนี้
+<p>
+<pre>
+On host:
+$ sudo nano /etc/netplan/00-installer-config.yaml 
+$ sudo chmod 600 /etc/netplan/00-installer-config.yaml 
+$
+$ sudo cat /etc/netplan/00-installer-config.yaml
+...
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+      - 10.100.20.151/24
+      routes: 
+      - to: default
+        via: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+  version: 2
+$
+</pre>
+<p>
+เนื้อหาของไฟล์ 00-installer-config.yaml ใหม่ข้างต้น มีความหมายดังนี้
+<ol>
+<li>สั่งให้ bridge utility สร้างบริดจ์เสมือนชื่อ br0 ขึ้น
+<li>ยกเลิกการกำหนดค่าไอพีแอดเดรสบน ens3 และกำหนดให้ ens3 เป็นอินเตอร์เฟสพอร์ตหนึ่งของ br0 และ
+<li>กำหนดให้บริดจ์ br0 เป็นเน็ตเวิร์คอินเตอร์เฟสหลักสำหรับสื่อสารข้อมูลกับเน็ตเวิร์คเกตเวย์ของเครื่องโฮส และกำหนดค่าไอพีแอดเดรสของ br0 ให้เป็น 10.100.20.151 (แทน ens3)
+</ol>
+<p>
+<p>
+หลังจากผู้อ่านดำเนินการตาม <b>วิธีที่ 1 </b>ข้างต้นแล้ว 
+ผู้อ่านต้องออกคำสั่ง sudo netplan apply เพื่อปรับข้อกำหนดภายในของเคอร์เนิลให้ตรงกับข้อกำหนดในไฟล์ดังกล่าว
+<p>
+<pre>
+On host: 
+$ sudo netplan apply
+$
+</pre>
+<p>
+หลังจากนั้น ถ้าผู้อ่านออกคำสั่ง ip addr เพื่อแสดงรายการค่าไอพีแอดเดรสของอินเตอร์เฟสในเครื่องโฮส ผู้อ่านจะเห็นรายการดังนี้
+<p>
+<pre> 
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+   link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+...
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
+   link/ether <b>00:37:70:67:01:13</b> brd ff:ff:ff:ff:ff:ff
+...
+x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+   link/ether <b>12:48:a8:1c:4b:e7</b> brd ff:ff:ff:ff:ff:ff
+   inet 10.100.20.151/24 brd 172.16.255.255 scope global br0
+...
+</pre>
+<p>
+จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน 
+ขอให้สังเกตุว่า Mac Address ของ br0 และ ens3 จะไม่เหมือนกัน
+<b>จบวิธีที่ 1</b>
+<p>
+<b>วิธีที่ 2:</b>
+<p>
+ผู้อ่านกำหนดค่า macaddress ในไฟล์ 00-installer-config.yaml ของ netplan ซึ่งในกรณีนี้ ผู้อ่านต้องเป็นผู้กำหนดค่าของ MAC Address เองและมั่นใจว่าไม่ซ้ำ
+กับของเครื่องอื่น ดังตัวอย่างต่อไปนี้
+<pre>
+On host:
+$ sudo nano /etc/netplan/00-installer-config.yaml
+$ sudo chmod 600 /etc/netplan/00-installer-config.yaml 
+$
+$ sudo cat /etc/netplan/00-installer-config.yaml
+...
+network:
+  ethernets:
+    ens3:
+      dhcp4: false
+  bridges:
+    br0: 
+      macaddress: <b>00:37:70:ef:ef:13</b>
+      interfaces: [ ens3 ]
+      parameters:
+        stp: true
+        forward-delay: 0
+      addresses:
+        - 10.100.20.151/24
+      routes: 
+      - to: default
+        via: 10.100.20.1
+      nameservers: 
+        addresses: 
+        - 8.8.8.8
+  version: 2
+$
+</pre>
+<p>
+หลังจากผู้อ่านดำเนินการตาม <b>วิธีที่ 2</b> ข้างต้นแล้ว 
+ผู้อ่านต้องออกคำสั่ง sudo netplan apply เพื่อปรับข้อกำหนดภายในของเคอร์เนิลให้ตรงกับข้อกำหนดในไฟล์ดังกล่าว
+<p>
+<pre>
+On host: 
+$ sudo netplan apply
+$
+</pre>
+<p>
+หลังจากนั้น ถ้าผู้อ่านออกคำสั่ง ip addr เพื่อแสดงรายการค่าไอพีแอดเดรสของอินเตอร์เฟสในเครื่องโฮส ผู้อ่านจะเห็นรายการดังนี้
+<p>
+<pre> 
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+   link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+...
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master br0 state UP group default qlen 1000
+   link/ether <b>00:37:70:67:01:13</b> brd ff:ff:ff:ff:ff:ff
+...
+x: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+   link/ether <b>00:37:70:ef:ef:13</b> brd ff:ff:ff:ff:ff:ff
+   inet 10.100.20.151/24 brd 172.16.255.255 scope global br0
+...
+</pre>
+<p>
+จากรายการไอพีแอดเดรสข้างต้น ขอให้สังเกตุว่า อินเตอร์เฟส ens3 ไม่มีค่าไอพีแล้ว และค่าไอพี 10.100.20.151 ถูกกำหนดให้เป็นค่าไอพีของอินเตอร์เฟส br0 แทน 
+ขอให้สังเกตุว่า Mac Address ของ br0 และ ens3 จะไม่เหมือนกัน (<b>00:37:70:67:01:13</b> v.s. <b>00:37:70:ef:ef:13</b>)
+<b>จบวิธีที่ 2</b>
+<p>
+<b>จบ กรณีของ Ubuntu 22.04/24.04 </b>
+</details>
+<p>
+ผู้อ่าน สามารถใช้คำสั่ง brctl เพื่อจัดการ bridge network บนเครื่อง host และ
+<p>
+<pre>
+$ brctl 
+Usage: brctl [commands]
+commands:
+	addbr     	<bridge>		add bridge
+	delbr     	<bridge>		delete bridge
+	addif     	<bridge> <device>	add interface to bridge
+	delif     	<bridge> <device>	delete interface from bridge
+	hairpin   	<bridge> <port> {on|off}	turn hairpin on/off
+	setageing 	<bridge> <time>		set ageing time
+	setbridgeprio	<bridge> <prio>		set bridge priority
+	setfd     	<bridge> <time>		set bridge forward delay
+	sethello  	<bridge> <time>		set hello time
+	setmaxage 	<bridge> <time>		set max message age
+	setpathcost	<bridge> <port> <cost>	set path cost
+	setportprio	<bridge> <port> <prio>	set port priority
+	show      	[ <bridge> ]		show a list of bridges
+	showmacs  	<bridge>		show a list of mac addrs
+	showstp   	<bridge>		show bridge stp info
+	stp       	<bridge> {on|off}	turn stp on/off
+</pre>
+<p>
+ใช้คำสั่ง "brctl show" เพื่อแสดงว่ามี virtual switch (หรือ Linux bridge) อะไรอยู่บนเครื่อง host ของ ผู้อ่านบ้างซึ่งในตัวอย่างจะเห็นว่ามี br0 อยู่ และมี ens3 เป็นอินเตอร์เฟสพอร์ตหนึ่งของ br0
+<p>
+<pre>
+$ brctl show
+bridge name	bridge id		STP enabled	interfaces
+br0		8000.008150cf0311	yes		ens3
+</pre>
+<p>
