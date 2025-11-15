@@ -148,7 +148,7 @@ qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000
 </td></tr><tr><td>
 ภาพที่ 5 
 </td></tr></table>
-ถัดไปในภาพที่ 6 ให้ผู้อ่านเลือก th.archive.ubuntu.com เป็นอูบุนตูรีโพสิทอรี่ และกด Done  
+ถัดไปในภาพที่ 6 ให้ผู้อ่านเลือก th.archive.ubuntu.com เป็นอูบุนตูรีโพสิทอรี่ ให้รอจนดาวน์โหลด update เสร็จก่อน แล้วจึงกดกด Done  
 <p>
 <table><tr><td>
 <img hight=350 width=525 src="https://github.com/kasidit/runQemu/blob/master/documents/install05.png"> <br>
@@ -180,7 +180,7 @@ qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000
 ในหน้าจอในภาพที่ 10 ป้อนข้อมูลบัญชีผู้ใช้และพาสเวิร์ด ในตัวอย่างนี้เรากำหดให้บัญชีผู้ใช้คือ ubuntu และชื่อเครื่องคือ vm1 (ผู้อ่านจะเรียนรู้คำสั่งสำหรับเปลี่ยนชื่อเครื่องวีเอ็มภายหลัง) แล้วกด Done 
 <p>
 <table><tr><td>
-<img hight=350 width=525 src="https://github.com/kasidit/runQemu/blob/master/documents/install09.png"> <br>
+<img hight=350 width=525 src="https://github.com/user-attachments/assets/ed5b0215-069c-42fa-b458-0fdd75c810d3" /><br>
 </td></tr><tr><td>
 ภาพที่ 10 
 </td></tr></table>
