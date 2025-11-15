@@ -96,7 +96,7 @@ $
 สุดท้ายให้ผู้อ่านเปลี่ยน permission flag ของไฟล์สคริปต์และสั่งให้คิวอีมูประมวลผลด้วยคำสั่งข้างล่าง
 <p>
 <pre>
-$ chmod 755 runQemu-on-base-img-cdrom.sh
+$ chmod 755 runQemu-on-base-qcow2-img-cdrom.sh
 $ ./runQemu-on-base-qcow2-img-cdrom.sh 
 [2] 1728
 $
