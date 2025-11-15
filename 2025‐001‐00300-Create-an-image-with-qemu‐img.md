@@ -11,7 +11,7 @@ Formatting 'ubuntu2404qcow2.img', fmt=qcow2 size=32212254720 cluster_size=65536 
 $ 
 $ ls -l
 ...
--rw-r--r-- 1 openstack openstack     197088 Nov 16 14:48 ubuntu2404qcow2.img
+-rw-r--r-- ubuntu ubuntu     197088 Nov 16 14:48 ubuntu2404qcow2.img
 $ 
 </pre>
 <p>
@@ -28,8 +28,8 @@ Formatting 'ubuntu2404raw.img', fmt=raw size=8589934592
 $
 $ ls -l
 ...
--rw-r--r-- 1 openstack openstack 8589934592 Nov 15 10:09 ubuntu2404raw.img
--rw-r--r-- 1 openstack openstack     197088 Nov 16 14:48 ubuntu2404qcow2.img
+-rw-r--r-- 1 ubuntu ubuntu 8589934592 Nov 15 10:09 ubuntu2404raw.img
+-rw-r--r-- 1 ubuntu ubuntu     197088 Nov 16 14:48 ubuntu2404qcow2.img
 $
 $ rm ubuntu2404raw.img
 </pre>
