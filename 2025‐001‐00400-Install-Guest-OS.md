@@ -248,6 +248,10 @@ $ sudo ./runQemu-on-base-qcow2-img.sh
 <p>
 ผู้อ่านจะได้วีเอ็มที่มี ubuntu 24.04 ที่ติดตั้งไป รันขึ้นมา และเข้าใช้งานได้ทาง VNC client
 <p>
+<b>เมื่อทุกอย่างถูกต้องแล้ว ให้ลบไฟล์ iso image ออกเพื่อประหยัดพื้นที่</b>
+<pre>
+$ rm $HOME/images/ubuntu-24.04.3-live-server-amd64.iso
+</pre>
 
 ## 3 การใช้คิวอีมูมอนิเตอร์
 <p>
