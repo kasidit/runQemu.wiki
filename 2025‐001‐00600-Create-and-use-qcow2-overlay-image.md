@@ -97,16 +97,16 @@ $ ./runQemu-on-base-qcow2-ovl.sh
 $
 </pre>
 <p>
-ถัดจากนั้นผู้อ่าน สามารถล็อกอินเข้าใช้เครื่องวีเอ็มได้สามทางได้แก่ 1) ใช้ VNC client 2) ล็อกอินจากเครื่องโฮสด้วยคำสั่ง ssh openstack@localhost -p 11022 และ 3) ผู้อ่านสามารถเปิดวินโดว์จากเครื่องโลคอลคอมพิวเตอร์ของผู้อ่านแล้วล็อกอินเข้าสู่วีเอ็มด้วยคำสั่ง ssh openstack@10.100.20.151 -p 11022 ในตัวอย่างถัดไปสมมุติว่าผู้อ่านใช้วิธีที่ 3 
+ถัดจากนั้นผู้อ่าน สามารถล็อกอินเข้าใช้เครื่องวีเอ็มได้สามทางได้แก่ 1) ใช้ VNC client 2) ล็อกอินจากเครื่องโฮสด้วยคำสั่ง ssh ubuntu@localhost -p 11022 และ 3) ผู้อ่านสามารถเปิดวินโดว์จากเครื่องโลคอลคอมพิวเตอร์ของผู้อ่านแล้วล็อกอินเข้าสู่วีเอ็มด้วยคำสั่ง ssh ubuntu@10.100.20.151 -p 11022 ในตัวอย่างถัดไปสมมุติว่าผู้อ่านใช้วิธีที่ 3 
 <p>
 <pre>
 On local computer: 
-MacBook-Pro ~ % ssh openstack@10.100.20.151 -p 11022
+MacBook-Pro ~ % ssh ubuntu@10.100.20.151 -p 11022
 The authenticity of host '[10.100.20.151]:11022 ([10.100.20.151]:11022)' can't be established.
 ECDSA key fingerprint is SHA256:N17f7zMIJNIPMF/2b2IbtICsuebSutDKBtUz65DLXZk.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added '[10.100.20.151]:11022' (ECDSA) to the list of known hosts.
-openstack@10.100.20.151's password: 
+ubuntu@10.100.20.151's password: 
 ...
 vm$ 
 </pre>
@@ -115,8 +115,8 @@ vm$
 On host: 
 $ ls -l 
 ...
--rw-r--r-- 1 openstack openstack 3869179904 Nov 17 08:00 ubuntu2404qcow2.img
--rw-r--r-- 1 openstack openstack   14024704 Nov 17 10:22 ubuntu2404qcow2.ovl
+-rw-r--r-- 1 .... 3869179904 Nov 17 08:00 ubuntu2404qcow2.img
+-rw-r--r-- 1 ....   14024704 Nov 17 10:22 ubuntu2404qcow2.ovl
 $
 </pre>
 <p>
@@ -138,14 +138,14 @@ On host:
 $ cd $HOME/images
 $ ls -l
 ...
--rw-r--r-- 1 openstack openstack 3869179904 Nov 17 08:00 ubuntu2404qcow2.img
--rw-r--r-- 1 openstack openstack   18284544 Nov 17 10:31 ubuntu2404qcow2.ovl
+-rw-r--r-- 1 .... 3869179904 Nov 17 08:00 ubuntu2404qcow2.img
+-rw-r--r-- 1 ....   18284544 Nov 17 10:31 ubuntu2404qcow2.ovl
 $ 
 $ qemu-img commit ubuntu2404qcow2.ovl
 Image committed.
 $ ls -l
 ...
--rw-r--r-- 1 openstack openstack 3870031872 Nov 17 10:36 ubuntu2404qcow2.img
--rw-r--r-- 1 openstack openstack     262144 Nov 17 10:36 ubuntu2404qcow2.ovl
+-rw-r--r-- 1 .... 3870031872 Nov 17 10:36 ubuntu2404qcow2.img
+-rw-r--r-- 1 ....     262144 Nov 17 10:36 ubuntu2404qcow2.ovl
 $
 </pre>
