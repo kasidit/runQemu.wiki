@@ -47,7 +47,6 @@ $
 $ nano runQemu-on-base-qcow2-img-cdrom.sh
 $ cat runQemu-on-base-qcow2-img-cdrom.sh
 #!/bin/bash
-
 numsmp="2"
 memsize="2G"
 imgloc=${HOME}/images
