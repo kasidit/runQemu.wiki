@@ -56,9 +56,9 @@
 </ol>
 </details>
 <p>
-<h2>7.2 ดาวน์โหลดไฟล์ดิสค์อิมเมจ</h2>
+## 1 ดาวน์โหลดไฟล์ดิสค์อิมเมจ
 <p>
-ก่อนที่จะรันวีเอ็ม ผู้อ่านต้องดาวน์โหลดไฟล์ดิสค์อิมเมจที่ได้รับการติดตั้งระบบคลาวด์อินนิตเรียบร้อยแล้ว ในบทนี้เราจะใช้อิมเมจของอูบุนตูลินุกซ์ซึ่งสามารถดาวน์โหลดได้ที่เว็บไซต์ https://cloud-images.ubuntu.com 
+ก่อนที่จะรันวีเอ็ม ผู้อ่านต้องดาวน์โหลดไฟล์ดิสค์อิมเมจที่ได้รับการติดตั้งระบบคลาวด์อินนิตเรียบร้อยแล้ว ในบทนี้เราจะใช้อิมเมจของอูบุนตูลินุกซ์ซึ่งสามารถดาวน์โหลดได้ที่เว็บไซต์ https://cloud-images.ubuntu.com (โดยเฉพาะอย่างยิ่งที่ https://cloud-images.ubuntu.com/noble/current/)
 <p>
 บนเครื่องโฮสต์ที่ผู้อ่านต้องการจะรันวีเอ็ม ผู้อ่านจะต้องออกคำสั่งดังต่อไปนี้ 
 <p>
@@ -66,53 +66,21 @@
 $ cd ${HOME}/images
 $ mkdir cloud-images
 $ cd cloud-images
-$ wget https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img
+$ wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
 $ ls -l 
 ...
--rw-rw-r-- 1 kasidit kasidit 562692096 Aug  4 05:39 focal-server-cloudimg-amd64.img
+-rw-rw-r-- 1 ubuntu ubuntu  625911296 Nov 13 13:17 noble-server-cloudimg-amd64.img
 ...
 $
 </pre>
 <p>
-ในกรณีที่ผู้อ่านต้องการใช้ วีเอ็มดิสค์อิมเมจเวอร์ชั่นอื่นของ Ubuntu ผู้อ่านสามารถใช้คำสั่งต่อไปนี้
-<p>
-สำหรับ Ubuntu 22.04: 
-<p> 
-โดยทั่วไปผู้อ่านจะใช้อิมเมจ jammy-server-cloudimg-amd64.img 
-<pre> 
-$ wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
-</pre>
-แต่ผู้อ่านอาจใช้อิมเมจ jammy-server-cloudimg-amd64-disk-kvm.img ซึ่งเป็นดิสค์อิมเมจที่ใช้ linux-kvm kernel ซึ่งเป็น kernel ซึ่ง
-มีข้อดีคือ เป็น kernel ที่ได้รับการ optimize ให้รันวีเอ็ม อย่างประสิทธิภาพ แต่มีข้อเสีย kernel module สำคัญบางอันจะขาดไป 
-<pre>
-$ wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img
-</pre>
-<p>
-สำหรับ Ubuntu 24.04: 
-<p>
-<pre>
-$ wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
-</pre>
-<p>
-สำหรับ Ubuntu 24.10: 
-<p>
-<pre>
-$ wget https://cloud-images.ubuntu.com/oracular/current/oracular-server-cloudimg-amd64.img
-</pre>
-<p>
-หมายเหตุ: เนื่องจากวิธีการใช้งานระบบคลาวด์อินนิตบน Ubuntu ทุกเวอร์ชั่น เหมือนกัน ผู้เขียนจะอ้างอิง Ubuntu 20.04 focal-server-cloudimg-amd64.img 
-เป็นตัวอย่างในคำอธิบายในบทนี้ ถ้าต้องการใช้ Ubuntu เวอร์ชั่นที่ใหม่กว่า 20.04 ผู้อ่านสามารถเปลี่ยนคลาวด์อินนิตอิมเมจจาก focal-server-cloudimg-amd64.img 
-เป็นไฟล์อื่นได้ 
-<p>
-ผู้อ่านจะเห็นว่าขนาดของไฟล์อิมเมจที่ดาวน์โหลดมีขนาดน้อยกว่าขนาดของดิสค์อิมเมจที่ผู้อ่านสร้างเองจากไอเอสโออิมเมจ (iso image) ของโอเอส สาเหตุที่เป็นเช่นนั้นเนื่องจากคลาวด์อิมเมจได้รับการลดขนาดโดยผู้ให้บริการลินุกซ์โอเอสอิมเมจเช่น อูบุนตู โดยลบแพคเกจที่ไม่สำคัญออกไป และติดตั้งระบบคลาวด์อินนิตที่ทำให้ผู้ใช้สามารถกำหนดค่าเริ่มต้นที่สำคัญในขณะที่บูทวีเอ็มได้
-<p>
 ก่อนที่จะรันวีเอ็ม ผู้ใช้จะต้องสร้างโอเวอร์เลย์อิมเมจบนคลาวด์อิมเมจ (ซึ่งในที่นี้เราจะเรียกว่าอิมเมจสำหรับใช้งาน) พร้อมทั้งปรับขนาดของอิมเมจใหม่นั้นให้เพียงพอสำหรับการใช้งานโดยใช้คำสั่งดังนี้
 <p>
 <pre>
-$ qemu-img create -F qcow2 -b focal-server-cloudimg-amd64.img -f qcow2 myvm1-v1.ovl 10G
+$ qemu-img create -F qcow2 -b noble-server-cloudimg-amd64.img -f qcow2 myvm1-v1.ovl 10G
 ...
 $ $ ls -l *.ovl
--rw-r--r-- 1 kasidit kasidit    196768 Aug  7 23:03 myvm1-v1.ovl
+-rw-r--r-- 1 ubuntu ubuntu     196768 Nov 15 10:47 myvm1-v1.ovl
 $
 </pre>
 <p>
@@ -122,7 +90,7 @@ $
 <li>“-F qcow2 -b <file>” หมายความว่าอิมเมจที่จะถูกสร้างขึ้นเป็นโอเวอร์เลย์อิมเมจและมีเบสอิมเมจ (base image) คือไฟล์ชื่อ <file> และเบสอิมเมจมีชนิดของอิมเมจเป็นแบบ “qcow2”
 <li>“-f qcow2 <ovl file>” หมายความว่าไฟล์โอเวอร์เลยอิมเมจที่จะสร้างขึ้นมีชื่อว่า <ovl file> และมีชนิดเป็นแบบ “qcow2”
 </ol>
-ขอให้ผู้อ่านสังเกตุว่าขนาดของอิมเมจ myvm1-v1.ovl นั้นเล็กกว่าของอิมเมจ focal-server-cloudimg-amd64.img มากเนื่องจากเป็นโอเวอร์เลย์อิมเมจ และผู้อ่านจะใช้ไฟล์โอเวอร์เลย์อิมเมจนี้เป็นดิสค์อิมเมจหลักของวีเอ็มที่จะสร้างขึ้นต่อไป
+ขอให้ผู้อ่านสังเกตุว่าขนาดของอิมเมจ myvm1-v1.ovl นั้นเล็กกว่าของอิมเมจ noble-server-cloudimg-amd64.img มากเนื่องจากเป็นโอเวอร์เลย์อิมเมจ และผู้อ่านจะใช้ไฟล์โอเวอร์เลย์อิมเมจนี้เป็นดิสค์อิมเมจหลักของวีเอ็มที่จะสร้างขึ้นต่อไป
 <p>
 <h2>7.3 เตรียมไฟล์อิมเมจบรรจุข้อมูลสำหรับระบบ Cloud-init</h2>
 <p>
