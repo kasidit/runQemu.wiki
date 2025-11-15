@@ -192,7 +192,7 @@ $ cat qemu-ifup
 #!/bin/sh
 #
 switch=br0
-/sbin/ifconfig $1 0.0.0.0 promisc up
+/sbin/ifconfig $1 up
 /sbin/brctl addif ${switch} $1
 $
 $ nano qemu-ifdown
