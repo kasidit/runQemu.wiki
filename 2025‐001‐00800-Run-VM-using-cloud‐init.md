@@ -1,3 +1,18 @@
+<p>
+<b>Assignment 5</b>: คำแนะนำในการทำ Assignment
+<p>
+<ol>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000090-Create-a-VM-on-Openstack">รัน OpenStack VM</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000200-Install-QEMU%E2%80%90KVM">ติดตั้ง qemu</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000300-Create-an-image-with-qemu%E2%80%90img">สร้าง storage อิมเมจ</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000400-Install-Guest-OS">ติดตั้ง Guest OS</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000500-Using-NAT-Network">ใช้ NAT network</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000600-Create-and-use-qcow2-overlay-image">สร้าง Overlay Image</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000700-Setting-up-Linux-Bridge">ติดตั้ง Linux Bridge</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000800-Run-VM-using-cloud%E2%80%90init">ใช้ cloud-init</a></li>
+</ol>
+
+
 # รันวีเอ็มโดยใช้ระบบคลาวด์อินนิต (cloud-init)
 <p>
 แทนที่ผู้อ่านจะสร้าง Guest OS อิมเมจด้วยตนเอง ผู้อ่านสามารถดาวน์โหลดอิมเมจที่พร้อมใช้งานจากผู้ให้บริการคลาวด์อิมเมจ เช่นจากเว็บไซต์ของระบบอูบุนตูลินุกซ์ หรือของเรดแฮทลินุกซ์ เป็นต้น แล้วนำไปใช้งานได้เลยโดยใช้ระบบคลาวด์อินนิต (cloud-init) เพื่อกำหนดค่าพารามีเตอร์ของวีเอ็มบนอิมเมจเหล่านั้น
@@ -93,6 +108,7 @@ $
 </ol>
 ขอให้ผู้อ่านสังเกตุว่าขนาดของอิมเมจ myvm1-v1.ovl นั้นเล็กกว่าของอิมเมจ noble-server-cloudimg-amd64.img มากเนื่องจากเป็นโอเวอร์เลย์อิมเมจ และผู้อ่านจะใช้ไฟล์โอเวอร์เลย์อิมเมจนี้เป็นดิสค์อิมเมจหลักของวีเอ็มที่จะสร้างขึ้นต่อไป
 <p>
+
 ## 2 เตรียมไฟล์อิมเมจบรรจุข้อมูลสำหรับระบบ Cloud-init
 <p>
 ในอันดับถัดไป ผู้อ่านจะต้องเตรียมไฟล์สำหรับบรรจุค่าข้อมูลที่จะถูกกำหนดให้เป็นค่าพารามีเตอร์ของวีเอ็ม ข้อมูลเหล่านี้มักจะถูกเก็บในไฟล์สามไฟล์ได้แก่ 
@@ -663,7 +679,7 @@ ubuntu@vm1:~$
 </pre>
 <p>
 
-<h2>7.6 การ commit การเปลี่ยนแปลงจาก overlay ลงสู่ base cloud-init template</h2>
+## 4 การ commit การเปลี่ยนแปลงจาก overlay ลงสู่ base cloud-init template
 
 ในกรณีที่ผู้อ่านประสงค์จะสรุปการเปลี่ยนแปลงที่เกิดขึ้นบนไฟล์ myvm1-v1.ovl ลงสู่ไฟล์ base image ของมันคือ focal-server-cloudimg-amd64.img ซึ่งเป็น cloud-init template เพื่อให้การใช้งานวีเอ็มเกิดอยู่บนไฟล์เดียว แทนที่จะต้องจัดการสองไฟล์ ผู้อ่านสามารถ commit การเปลี่ยนแปลงจาก overlay image ลงสู่ไฟล์ base image ได้โดยใช้คำสั่งต่อไปนี้ โดยที่เพื่อความสะดวก ผู้เขียนจะเปลี่ยนชื่อไฟล์ myvm1-v1.ovl เป็น vm.ovl และเมื่อจบการ commit แล้วผู้อ่านจะเปลียนชื่อไฟล์ focal-server-cloudimg-amd64.img ที่รวมการเปลี่ยนแปลงทุกอย่างแล้วเป็น vm.img
 
@@ -673,8 +689,8 @@ $ cd ${HOME}/images
 $ mv myvm1-v1.ovl vm.ovl
 $ ls -l 
 ...
--rw-rw-r-- 1 openstack openstack  578355200 Nov 23 15:06 noble-server-cloudimg-amd64.img
--rw-r--r-- 1 openstack openstack 2301493248 Nov 23 15:05 vm.ovl
+-rw-rw-r-- 1 ubuntu ubuntu  578355200 Nov 23 15:06 noble-server-cloudimg-amd64.img
+-rw-r--r-- 1 ubuntu ubuntu 2301493248 Nov 23 15:05 vm.ovl
 $
 </pre>
 
@@ -688,8 +704,8 @@ $ qemu-img commit vm.ovl
 Image committed.
 $ ls -l
 ...
--rw-rw-r-- 1 openstack openstack 2806906880 Nov 23 15:13 noble-server-cloudimg-amd64.img
--rw-r--r-- 1 openstack openstack     262144 Nov 23 15:13 vm.ovl
+-rw-rw-r-- 1 ubuntu ubuntu 2806906880 Nov 23 15:13 noble-server-cloudimg-amd64.img
+-rw-r--r-- 1 ubuntu ubuntu     262144 Nov 23 15:13 vm.ovl
 $
 </pre>
 ผู้อ่านจะเห็นว่าขนาดของไฟล์ vm.ovl ในขณะที่ขนาดของไฟล์ noble-server-cloudimg-amd64.img เพิ่มขึ้นมาก 
