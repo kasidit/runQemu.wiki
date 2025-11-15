@@ -1,3 +1,16 @@
+<p>
+<b>Assignment 5</b>: คำแนะนำในการทำ Assignment
+<p>
+<ol>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000090-Create-a-VM-on-Openstack">รัน OpenStack VM</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000200-Install-QEMU%E2%80%90KVM">ติดตั้ง qemu</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000300-Create-an-image-with-qemu%E2%80%90img">สร้าง storage อิมเมจ</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000400-Install-Guest-OS">ติดตั้ง Guest OS</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000500-Using-NAT-Network">ใช้ NAT network</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000600-Create-and-use-qcow2-overlay-image">สร้าง Overlay Image</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000700-Setting-up-Linux-Bridge">ติดตั้ง Linux Bridge</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000800-Run-VM-using-cloud%E2%80%90init">ใช้ cloud-init</a></li>
+</ol>
 # สร้างและใช้งานลินุกซ์บริดจ์
 
 <p>
@@ -9,7 +22,7 @@
 ภาพที่ 1 
 </td></tr></table>
 
-## ติดตั้ง Linux Bridge บนเครื่องโฮสตฺ์ (OpenStack VM)
+## 1 ติดตั้ง Linux Bridge บนเครื่องโฮสตฺ์ (OpenStack VM)
 <p>
 บนเครื่อง host 10.100.20.151 ผู้เขียนจะใช้คำสั่งต่อไปนี้เพื่อติดตั้ง bridge util tool และ ifupdown แพคเกจ 
 <p>
@@ -152,8 +165,8 @@ $ brctl show
 bridge name	bridge id		STP enabled	interfaces
 br0		8000.008150cf0311	yes		ens3
 </pre>
-<p>
-## สร้าง script ให้ VM เชื่อมต่อ 
+
+## 2 สร้าง script ให้ VM เชื่อมต่อ 
 <p>
 ในอันดับถัดไป ผู้อ่านจะได้เรียนรู้การเชื่อมต่อเน็ตเวิร์คอินเตอร์เฟสของวีเอ็มเข้ากับลินุกซ์บริดจ์ แต่ก่อนอื่นผู้เขียนขอแจ้งว่าเครื่องมือที่เราจะใช้ต่อไปในบทนี้เป็นซอฟต์แวร์ของแพคเกจ ifupdown ในระบบ อูบุนตู 16.04 แพคเกจ ifupdown จะถูกใช้เป็นแพคเกจหลักในการกำหนดค่าพารามีเตอร์สำหรับการเชื่อมต่อกับระบบเครือข่ายให้กับเน็ตเวิร์คอินเตอร์เฟสของเครื่อง แต่ในระบบ อูบุนตู 20.04 ซอฟต์แวร์สำหรับกำหนดค่าพารามีเตอร์ดังกล่าวถูกเปลี่ยนให้เป็น netplan แทน การที่ผู้อ่านติดตั้งแพคเกจ ifupdown บนระบบ อูบุนตู 20.04 ทำให้ผู้อ่านสามารถใช้เครื่องมือสำหรับกำหนดค่าพารามีเตอร์สำหรับเชื่อมต่อระบบเครือข่ายของทั้งสองแพคเกจร่วมกันได้ ดังที่เราจะใช้ในบทนี้และบทถัดไป
 <p>
