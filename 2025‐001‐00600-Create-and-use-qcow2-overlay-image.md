@@ -1,3 +1,17 @@
+<p>
+<b>Assignment 5</b>: คำแนะนำในการทำ Assignment
+<p>
+<ol>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000090-Create-a-VM-on-Openstack">รัน OpenStack VM</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000200-Install-QEMU%E2%80%90KVM">ติดตั้ง qemu</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000300-Create-an-image-with-qemu%E2%80%90img">สร้าง storage อิมเมจ</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000400-Install-Guest-OS">ติดตั้ง Guest OS</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000500-Using-NAT-Network">ใช้ NAT network</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000600-Create-and-use-qcow2-overlay-image">สร้าง Overlay Image</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000700-Setting-up-Linux-Bridge">ติดตั้ง Linux Bridge</a></li>
+  <li><a href="https://github.com/kasidit/runQemu/wiki/2025%E2%80%90001%E2%80%9000800-Run-VM-using-cloud%E2%80%90init">ใช้ cloud-init</a></li>
+</ol>
+
 # การสร้างดิสค์อิมเมจแบบ qcow2 overlay
 <p>
 ที่ผ่านมาเราได้ติดตั้ง ubuntu 24.04 บน image ในดิสค์อิมเมจ ubuntu2404qcow2.img ซึ่งเป็นอิมเมจแบบ qcow2 ในตอนนี้ ผู้อ่านจะสร้าง image ชนิด qcow2 แบบที่เรียกว่า <b>overlay image</b> ซึ่งเป็นไฟล์ที่<b>เก็บเฉพาะข้อมูลที่แตกต่างจากข้อมูลที่เก็บอยู่ใน base image ของมัน</b> เมื่อผู้อ่านกำหนดให้วีเอ็มใช้ overlay image เนื้อหาของ base image จะเหมือนเดิมและไม่เปลี่ยนแปลง การเปลี่ยนแปลงจะเกิดขึ้นที่ overlay image เท่านั้น ผู้อ่านสามารถกำหนดให้รูปแบบ (format) (ดู option -f ในตัวอย่างคำสั่ง) ของ base image เป็น qcow2 หรือ raw ก็ได้ แต่รูปแบบของ overlay image (ดู option -F ในตัวอย่างคำสั่ง)  ต้องเป็นแบบ qcow2 เท่านั้น 
