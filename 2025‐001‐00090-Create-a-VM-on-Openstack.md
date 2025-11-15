@@ -34,4 +34,6 @@ apt:
       uri: http://th.archive.ubuntu.com/ubuntu/
 package_update: true
 </pre>
+   <li>ให้ allocate และ Associate Floating IP เข้ากับวีเอ็ม 
+   <li> หลังจากนั้นให้ ssh login เข้าสู่วีเอ็มทาง Floating IP 
 </ol>
