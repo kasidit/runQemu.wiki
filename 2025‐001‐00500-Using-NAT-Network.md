@@ -53,37 +53,6 @@ $ ./runQemu-on-base-qcow2-img.sh
 <p>
 หลังจากรันวีเอ็ม ผู้อ่านสามารถล็อกอินเข้าใช้งานวีเอ็มได้ด้วยโปรแกรมวีเอ็ซีไคลเอ้นท์ หรือโปรแกรม ssh ในกรณีที่ผู้อ่านจะล้อกอินทางไกลด้วยโปรแกรม ssh ผู้อ่านสามารถใช้คำสั่งข้างล่างจากเครื่องโอส 10.100.20.151 <b>หมายเหตุ:</b> จากการติดตั้งก่อนหน้าวีเอ็มเครื่องนี้มีบัญชีผู้ใช้ชื่อ ubuntu และชื่อเครื่องคือ vm1 
 <p>
-ในอันดับถัดไป ในกรณีที่ผู้อ่านต้องการเปลี่ยนชื่อวีเอ็ม (ถ้าไม่ต้องการเปลี่ยนชื่อผู้อ่านสามารถข้ามขั้นตอนนี้ไปได้) ผู้อ่านจะล็อกอินเข้าสู่เครื่องวีเอ็มจากเครื่องโฮสคอมพิวเตอร์ และใช้คำสั่งต่อไปนี้เพื่อเปลี่ยน hostname ของเครื่องจากชื่อ "vm1" ให้เป็น "vm2"
-<p>
-<pre>
-$ ssh ubuntu@localhost -p 11022
-...
-ubuntu$ 
-ubuntu$ sudo nano /etc/hosts
-...
-ให้เปลี่ยนชื่อวีเอ็มจาก vm1 ให้เป็น vm2 ในไฟล์นี้ แล้ว save ไฟล์
-...
-ubuntu$ cat /etc/hosts
-127.0.0.1 localhost
-127.0.1.1 vm2
-... ตัด ...
-ff00::0 ip6-mcastprefix
-ff02::1 ip6-allnodes
-ff02::2 ip6-allrouters
-ubuntu$
-ubuntu$ sudo nano /etc/hostname
-...
-ให้เปลี่ยนชื่อวีเอ็มจาก vm1 ให้เป็น vm2 ในไฟล์นี้ แล้ว save ไฟล์
-...
-ubuntu$ cat /etc/hostname
-vm
-ubuntu$ sudo reboot
-Connection to localhost closed by remote host.
-Connection to localhost closed.
-$ 
-</pre>
-<p>
-หลังจากนั้น เมื่อเครื่องรีบูทเสร็จแล้วและผู้อ่านล็อกอินอีกครั้งหนึ่ง ผู้อ่านจะพบว่าชื่อเครื่องของวีเอ็มเปลี่ยนเป็น "vm"
 <p>
 สำหรับการเชื่อมต่อวีเอ็มกับระบบเครือข่าย โปรแกรม qemu-system-x86_64 จะอ่านพารามีเตอร์ "-net nic -net user,hostfwd=tcp::11022-:22" ซึ่งเป็น
 ค่าพารามีเตอร์ที่กำหนดให้วีเอ็มเชื่อมต่อเข้ากับระบบเครือข่ายด้วยโปรโตคอล SLIRP และจะมีการแมปพอร์ต 11022 ของเครื่องโฮสคอมพิวเตอร์เข้ากับพอร์ต 22 ของเครื่องวีเอ็ม 
@@ -110,8 +79,8 @@ $
 On host: 
 $ ssh ubuntu@localhost -p 11022
 ...
-On vm:
-vm$ $ ip address
+On vm1:
+vm1$ $ ip address
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -121,12 +90,12 @@ vm$ $ ip address
     inet <b>10.0.2.15/24</b> brd 10.0.2.255 scope global dynamic ens3
        valid_lft 40146sec preferred_lft 40146sec
 ...
-vm$
+vm1$
 </pre>
 </ol>
 ก่อนที่จะศึกษาหัวข้อถัดไป ให้ผู้อ่านปิดวีเอ็ม โดยที่ผู้อ่านอาจใช้คำสั่งดังนี้
 <p>
 <pre>
-On vm: 
-vm$ sudo poweroff
+On vm1: 
+vm1$ sudo poweroff
 </pre>
