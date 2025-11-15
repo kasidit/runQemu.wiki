@@ -59,7 +59,7 @@ sudo -b ${exeloc}/qemu-system-x86_64 \
      -m ${memsize} \
      -drive file=${imgloc}/${imgfile},format=qcow2 \
      -boot d -cdrom ${isoloc}/ubuntu-24.04.3-live-server-amd64.iso \
-     -vnc: 95 \
+     -vnc :95 \
      -netdev user,id=mynet0 \
      -device virtio-net-pci,netdev=mynet0 
 $
