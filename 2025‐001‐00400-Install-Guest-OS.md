@@ -177,7 +177,7 @@ qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000
 ภาพที่ 9 
 </td></tr></table>
 <p>
-ในหน้าจอในภาพที่ 10 ป้อนข้อมูลบัญชีผู้ใช้และพาสเวิร์ด ในตัวอย่างนี้เรากำหดให้บัญชีผู้ใช้คือ ubuntu และชื่อเครื่องคือ vm1 (ผู้อ่านจะเรียนรู้คำสั่งสำหรับเปลี่ยนชื่อเครื่องวีเอ็มภายหลัง) แล้วกด Done 
+ในหน้าจอในภาพที่ 10 ป้อนข้อมูลบัญชีผู้ใช้และพาสเวิร์ด ในตัวอย่างนี้เรากำหดให้บัญชีผู้ใช้คือ ubuntu และชื่อเครื่องคือ vm1 กำหนด password แล้วกด Done 
 <p>
 <table><tr><td>
 <img hight=350 width=525 src="https://github.com/user-attachments/assets/ed5b0215-069c-42fa-b458-0fdd75c810d3" /><br>
