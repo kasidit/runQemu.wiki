@@ -102,6 +102,11 @@ $ ./runQemu-on-base-qcow2-img-cdrom.sh
 $
 </pre>
 <p>
+ไม่ต้องกังวลถ้าเห็น warning ต่อไปนี้ คำเตือนเกิดจาก CPU ที่ใช้เก่า แต่ไม่มีปัญหาในการรันโปรแกรม
+<pre>
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+</pre>
 
 ## 2 การใช้ vnc console
 <p>
