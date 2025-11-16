@@ -147,8 +147,13 @@ $
 สมมุติว่า ผู้อ่านสร้างไฟล์ชื่อ my-network-v1.cfg สำหรับเก็บค่าเน็ตเวิร์คคอนฟิกูเรชั่น
 ของวีเอ็มซึ่งมีรายละเอียดดังต่อไปนี้ 
 <p>
-<b>ข้อควรระวัง</b>: ตรงนี้ นศ ต้องระบุค่า IP Address ที่ นศ กำหนดใน Allowed Address Pairs ของ OpenStack แทนตัวอย่าง 10.100.20.202 
-และกำหนดค่า Gateway ให้เป็นของ network ภายในของ นศ
+<b>ข้อควรระวัง</b>: 
+<ol>
+<li>ตรงนี้ นศ ต้องระบุค่า IP Address ที่ นศ กำหนดใน Allowed Address Pairs ของ OpenStack แทนตัวอย่าง 10.100.20.202 
+<li>และกำหนดค่า Gateway ให้เป็นของ network ภายในของ นศ 
+<li>เนื่องจากเราใช้ OpenStack VM เป็น เครื่องโฮสต์ ดังนั้น <b>เราจำเป็นต้องลดขนาด MTU ให้เป็น 1450 bytes</b> ให้สอดคล้องกับของ OpenStack Network 
+ถ้า นศ สร้าง nested VM บน hardware และ network จริง นศ ไม่ต้องกำหนดค่านี้ ระบบจะใช้ค่า Default  MTU ขนาด 1500 bytes
+</ol>
 <p>
 <pre>
 $ vi my-network-v1.cfg
@@ -158,6 +163,7 @@ ethernets:
   ens3:
      dhcp4: false
      addresses: [ 10.100.20.202/24 ]
+     <b>mtu: 1450</b>
      routes: 
        - to: default
          via: 10.100.20.1
@@ -226,6 +232,11 @@ chpasswd:
      ubuntu:thammasat123
      foobar:barfoo
   expire: False
+apt:
+  primary:
+    - arches: [default]
+      uri: http://th.archive.ubuntu.com/ubuntu/
+package_update: true
 $  
 </pre>
 <p>
@@ -249,6 +260,7 @@ $
 <li>“chpasswd:” คือการระบุค่าเกี่ยวกับพาสเวิร์ดของบัญชีผู้ใช้ ประกอบไปด้วยข้อกำหนดย่อยสองอย่างคือ “list:” และ “expire:”
 <li>“list:” คือการกำหนดค่ารายการรายชื่อบัญชีและค่ารหัสพาสเวิร์ด
 <li>“expire:” คือการระบุว่าต้องเปลี่ยนค่าพาสเวิร์ดทันทีที่ล็อกอินครั้งแรกหรือไม่ ค่าดีฟอลต์คือ true หมายความว่าต้องเปลี่ยนค่าหลังจากล็อกอินทันที ส่วนค่า false หมายถึง ค่าพาสเวิร์ดจะคงเดิมไม่มีการบังคับให้ต้องเปลี่ยนค่า
+<li>"apt" คือการระบุ ubuntu repository
 </ol>
 </details>
 <p>
@@ -384,6 +396,11 @@ chpasswd:
      ubuntu:thammasat123
      foobar:barfoo
   expire: True
+apt:
+  primary:
+    - arches: [default]
+      uri: http://th.archive.ubuntu.com/ubuntu/
+package_update: true
 $  
 </pre>
 <p>
