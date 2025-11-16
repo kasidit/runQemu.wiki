@@ -54,11 +54,11 @@ $ ls -l /etc/netplan
 <p>
 ในเครื่องวีเอ็มที่สร้างขึ้นโดยระบบ OpenStack การกำหนดค่าจะอยู่ในไฟล์ /etc/netplan/50-cloud-init.yaml 
 <p>
-<b>ขัอควรระวัง: <br>
-ในตัวอย่างข้างล่างค่า IP Address และ Mac Address ของวีเอ็มของ นศ อาจต่างจากนี้ นศ​ต้องจำ IP Address จาก
+<b>ขัอควรระวัง: </b><br>
+<i>ในตัวอย่างข้างล่างค่า IP Address และ Mac Address ของวีเอ็มของ นศ อาจต่างจากนี้ นศ​ต้องจำ IP Address จาก
 OpenStack Web interface dashboard 
 (ซึ่งเป็น Fixed IP Address ของ network ภายในที่ นศ สร้างขึ้นก่อนหน้า ไม่ไช่ Floating IP Address) 
-ส่วน Mac Address ให้ใช้ค่าที่ OpenStack กำหนดให้กับวีเอ็ม ที่อยู่ในไฟล์ /etc/netplan/50-cloud-init.yaml </b>
+ส่วน Mac Address ให้ใช้ค่าที่ OpenStack กำหนดให้กับวีเอ็ม ที่อยู่ในไฟล์ /etc/netplan/50-cloud-init.yaml </i>
 <p>
 <pre>
 On host: 
