@@ -76,7 +76,13 @@ $
 <ol>
 <li>นศ​ต้องจำ <b>IP Address</b> จาก
 OpenStack Web interface dashboard 
-(ซึ่งเป็น Fixed IP Address ของ network ภายในที่ นศ สร้างขึ้นก่อนหน้า ไม่ไช่ Floating IP Address) 
+(ซึ่งเป็น Fixed IP Address ของ network ภายในที่ นศ สร้างขึ้นก่อนหน้า ไม่ไช่ Floating IP Address) ในตัวอย่างข้างล่าง 
+สมมุติว่า network มีค่าพารามีเตอร์ดังนี้ นศ ต้องเปลี่ยนเป็นของ network ภายในของ นศ เอง
+<ul>
+<li>Fixed IP Address ของวีเอ็มคือ 10.100.20.151/24
+<li>Gateway IP Address คือ 10.100.20.1
+<li>DNS: 8.8.8.8
+</ul>
 <li>ส่วน <b>Mac Address</b> ให้ใช้ค่าที่ OpenStack กำหนดให้กับวีเอ็ม ที่อยู่ในไฟล์ /etc/netplan/50-cloud-init.yaml 
 </ol>
 </i>
