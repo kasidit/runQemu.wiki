@@ -14,6 +14,8 @@
 
 # สร้าง VM บน OpenStack และใช้เป็นเครื่องโฮสต์
 
+<a href="https://youtu.be/BwQBrUVO3CI">ดูวิดีโอประกอบ</a>
+<p>
 สร้าง VM บน OpenStack และใช้เป็นเครื่องโฮสต์สำหรับทำ Assignment โดยมี Spec ดังนี้ 
 <ol>
   <li>Guest OS คือ ubuntu-24.04-server
