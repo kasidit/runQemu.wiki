@@ -64,7 +64,7 @@ network:
   ethernets:
     ens3:
       match:
-        macaddress: "fa:16:3e:6b:fc:b8"
+        macaddress: <b>"fa:16:3e:6b:fc:b8"</b>
       dhcp4: true
       set-name: "ens3"
 $
@@ -95,7 +95,7 @@ network:
       dhcp4: false
   bridges:
     br0:
-      macaddress: "fa:16:3e:6b:fc:b8"
+      macaddress: <b>"fa:16:3e:6b:fc:b8"</b>
       interfaces: [ ens3 ]
       parameters: 
         stp: true
