@@ -243,7 +243,7 @@ $
 <p>
 หลังจากสร้างไฟล์แล้วก็รันวีเอ็มด้วยคำสั่ง 
 <pre>
-$ sudo ./runQemu-on-base-qcow2-img.sh 
+$ ./runQemu-on-base-qcow2-img.sh 
 </pre>
 <p>
 ผู้อ่านจะได้วีเอ็มที่มี ubuntu 24.04 ที่ติดตั้งไป รันขึ้นมา และเข้าใช้งานได้ทาง VNC client
