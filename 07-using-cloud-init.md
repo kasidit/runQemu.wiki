@@ -856,3 +856,78 @@ $
 ผู้อ่านจะเห็นว่าขนาดของไฟล์ vm.ovl ในขณะที่ขนาดของไฟล์ focal-server-cloudimg-amd64.img เพิ่มขึ้นมาก 
 
 สุดท้ายผู้เขียนจะเปลี่ยนชื่อ focal-server-cloudimg-amd64.img เป็น vm.img เพื่อนำไปใช้งานต่อไป
+
+<h2>7.7 ตัวอย่าง cloud-init configuration สำหรับใช้กับ Configuration script ของ OpenStack </h2>
+
+<img width="642" height="404" alt="Screenshot 2569-03-19 at 10 28 49" src="https://github.com/user-attachments/assets/4ebe8616-2027-4072-8f23-10734aef3308" />
+<p>
+ผู้ใช้ระบบ OpenStack อาจกำหนดค่าดังต่อไปนี้ในช่อง Configuration Script
+<p>
+<b>ตัวอย่างที่ 1:</b>
+<p>
+<pre>
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+    home: /home/ubuntu
+    shell: /bin/bash
+    lock_passwd: false
+ssh_pwauth: true
+disable_root: false
+chpasswd:
+  list: |
+     ubuntu:thammasat123
+  expire: False
+</pre>
+<p>
+<b>ตัวอย่างที่ 2:</b>
+<pre>
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+    home: /home/ubuntu
+    shell: /bin/bash
+    lock_passwd: false
+ssh_pwauth: true
+disable_root: false
+chpasswd:
+  list: |
+     ubuntu:thammasat123
+  expire: False
+apt:
+  primary:
+    - arches: [default]
+      uri: http://th.archive.ubuntu.com/ubuntu/
+package_update: true
+</pre>
+<p>
+<b>ตัวอย่างที่ 3:</b>
+<p>
+<pre>
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+    home: /home/ubuntu
+    shell: /bin/bash
+    lock_passwd: false
+    ssh-authorized-keys:
+      - ssh-ed25519 ....<b>snip</b>... examplename@mail.com
+ssh_pwauth: true
+disable_root: false
+chpasswd:
+  list: |
+     ubuntu:thammasat123
+  expire: False
+apt:
+  primary:
+    - arches: [default]
+      uri: http://th.archive.ubuntu.com/ubuntu/
+package_update: true
+</pre>
+<p>
