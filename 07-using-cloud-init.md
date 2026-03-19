@@ -857,7 +857,7 @@ $
 
 สุดท้ายผู้เขียนจะเปลี่ยนชื่อ focal-server-cloudimg-amd64.img เป็น vm.img เพื่อนำไปใช้งานต่อไป
 
-<h2>7.7 ตัวอย่าง cloud-init configuration สำหรับใช้กับ Configuration script ของ OpenStack </h2>
+<h2>7.7 Examples cloud-init configuration for OpenStack's Configuration script</h2>
 
 <img width="642" height="404" alt="Screenshot 2569-03-19 at 10 28 49" src="https://github.com/user-attachments/assets/4ebe8616-2027-4072-8f23-10734aef3308" />
 <p>
