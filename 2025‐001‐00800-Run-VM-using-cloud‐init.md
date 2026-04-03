@@ -149,7 +149,7 @@ $
 <p>
 <b>ข้อควรระวัง</b>: 
 <ol>
-<li>ตรงนี้ นศ ต้องระบุค่า IP Address ที่ นศ กำหนดใน Allowed Address Pairs ของ OpenStack แทนตัวอย่าง 10.100.20.202 
+<li>ตรงนี้ ถ้า นศ รันวีเอ็มภายในวีเอ็มของ OpenStack <b>*** นศ ต้องเปลี่ยนค่า IP Address 10.100.20.202 ในภาพข้างต้น เป็น IP Address ที่ นศ กำหนดใน Allowed Address Pairs ของ OpenStack ***</b> (เช่น 1.0.1.188) 
 <li>และกำหนดค่า Gateway ให้เป็นของ network ภายในของ นศ 
 <li>เนื่องจากเราใช้ OpenStack VM เป็น เครื่องโฮสต์ ดังนั้น <b>เราจำเป็นต้องลดขนาด MTU ให้เป็น 1450 bytes</b> ให้สอดคล้องกับของ OpenStack Network 
 ถ้า นศ สร้าง nested VM บน hardware และ network จริง นศ ไม่ต้องกำหนดค่านี้ ระบบจะใช้ค่า Default  MTU ขนาด 1500 bytes
