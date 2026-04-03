@@ -258,7 +258,7 @@ $
   <li> Step 4:<br>
 <p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 19 05" src="https://github.com/user-attachments/assets/2fe41a65-0aef-49a9-b135-296fa4f931fb" />
-<p> กำหนดค่า Fixed IP Address และ Mac Address ของวีเอ็มภายในที่ นศ​จะสร้างขึ้น (ในตอนถัดไป) <b>นศ จะต้องกำหนดค่าเหล่านี้เอง ในส่วน IP Address ให้เลือกค่า Fixed IP Address ค่าหนึ่งที่ยังไม่ถูกใช้ เช่น 10.0.1.158 ส่วน Mac Addrsss ให้กำหนดค่าที่ไม่ซ้ำกับ Mac Address อื่นใน network ภายใน ซึ่งวีธีง่ายๆวิธีหนึ่งคือ สมมุติว่า OPenStack แจก Fixed IP Address ให้วีเอ็มของมันคือ "fa:16:3e:6b:fc:b8" เราอาจเปลี่ยนค่า 16 bits เริ่มต้นจาก ของที่ OpenStack แจกให้เป็น "00:02" (หรือ "00:01" หรือแบบอื่น หรือจะเปลี่ยนส่วนอื่นด้วยก็ได้) ดังนั้นจะได้ MAC address ที่จะให้กับวีเอ็มภายในคือ "00:02:3e:6b:fc:b8" เป็นต้น</b> เสร็จแล้วให้กด กด Submit<br><p>
+<p> กำหนดค่า Fixed IP Address และ Mac Address ของวีเอ็มภายในที่ นศ​จะสร้างขึ้น (ในตอนถัดไป) <b>นศ จะต้องกำหนดค่าเหล่านี้เอง ในส่วน IP Address ให้เลือกค่า Fixed IP Address ค่าหนึ่งที่ยังไม่ถูกใช้ เช่น 10.0.1.188 ส่วน Mac Addrsss ให้กำหนดค่าที่ไม่ซ้ำกับ Mac Address อื่นใน network ภายใน ซึ่งวีธีง่ายๆวิธีหนึ่งคือ สมมุติว่า OPenStack แจก Fixed IP Address ให้วีเอ็มของมันคือ "fa:16:3e:6b:fc:b8" เราอาจเปลี่ยนค่า 16 bits เริ่มต้นจาก ของที่ OpenStack แจกให้เป็น "00:02" (หรือ "00:01" หรือแบบอื่น หรือจะเปลี่ยนส่วนอื่นด้วยก็ได้) ดังนั้นจะได้ MAC address ที่จะให้กับวีเอ็มภายในคือ "00:02:3e:6b:fc:b8" เป็นต้น</b> เสร็จแล้วให้กด กด Submit<br><p>
   <li> Step 5:<br>
 <p>
 <img width="871" height="434" alt="Screen Shot 2568-11-16 at 03 25 27" src="https://github.com/user-attachments/assets/83d3a31f-7304-419a-8b0d-3ec394c18765" />
