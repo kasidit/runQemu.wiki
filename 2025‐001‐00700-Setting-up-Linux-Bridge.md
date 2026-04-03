@@ -241,13 +241,15 @@ $
 แต่ OpenStack อนุญาตให้ผู้ใช้ทำเช่นนั้นได้ โดยผู้ใช้ต้องกำหนดค่าคู่ของ IP address และ Mac Address ของวีเอ็มภายในแล้ว แจ้งให้ OpenStack Neutron
 ทราบและกำหนดค่าไว้ในรายการ Allowed Pairs ของวีเอ็มภายนอก โดยมีขั้นตอนดังต่อไปนี้
 <ol>
-  <li> กด Instance Name "vm0384" (หรือชื่อวีเอ็มของ นศ)<br><p><p>
-<img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 07 05" src="https://github.com/user-attachments/assets/043f3621-64d6-4838-90b9-dcdc36904eb5" />
-r>
+  <li> Step 1:<br>
+<img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 07 05" src="https://github.com/user-attachments/assets/043f3621-64d6-4838-90b9-dcdc36904eb5" /><p>
+กด Instance Name "vm0384" (หรือชื่อวีเอ็มของ นศ)<br>
   <li> เลือก Tab interface และเลือก name (ae92325e-5f44) ในภาพ (ของ นศ จะต่างจากตัวอย่างนี้)<br><p><p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 09 47" src="https://github.com/user-attachments/assets/a455cf5b-76df-4fa6-847c-18a371f65e02" />
   <li> ให้สังเกตว่า tab ด้ายซ้ายเปลี่ยนเป็น network แลมี tab Allowed Pairs กด "Add Allowed Address Pair"<br><p><p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 14 17" src="https://github.com/user-attachments/assets/0a0e9ebb-ca3d-4c15-9616-41408b9a5bb5" />
+<img width="700" height="320" alt="Screenshot 2569-04-03 at 23 29 32" src="https://github.com/user-attachments/assets/fccc4780-00d2-4b04-8487-307e47f614d1" />
+
   <li> กำหนดค่า Fixed IP Address และ Mac Address ของวีเอ็มภายในที่ นศ​จะสร้างขึ้น (ในตอนถัดไป) <b>นศ จะต้องกำหนดค่าเหล่านี้เอง ในส่วน IP Address ให้เลือกค่า Fixed IP Address ค่าหนึ่งที่ยังไม่ถูกใช้ ส่วน Mac Addrsss ให้กำหนดค่าที่ไม่ซ้ำกับ Mac Address อื่นใน network ภายใน ซึ่งวีธีง่ายๆวิธีหนึ่งคือ เปลี่ยนค่า 16 bits เริ่มต้นจาก ของที่ OpenStack แจกให้เป็น "00:02:xx:xx:xx:xx:xx" หรือเปลี่ยนส่วนอื่นด้วยก็ได้ เป็นต้น</b> เสร็จแล้วให้กด กด Submit<br><p><p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 19 05" src="https://github.com/user-attachments/assets/2fe41a65-0aef-49a9-b135-296fa4f931fb" />
   <li> ได้ค่า Allowed Pair ดังภาพ (ตัวอย่าง) <br><p><p>
