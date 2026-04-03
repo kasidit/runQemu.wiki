@@ -240,19 +240,28 @@ $
 <p>
 แต่ OpenStack อนุญาตให้ผู้ใช้ทำเช่นนั้นได้ โดยผู้ใช้ต้องกำหนดค่าคู่ของ IP address และ Mac Address ของวีเอ็มภายในแล้ว แจ้งให้ OpenStack Neutron
 ทราบและกำหนดค่าไว้ในรายการ Allowed Pairs ของวีเอ็มภายนอก โดยมีขั้นตอนดังต่อไปนี้
-<ol>
+<ul>
   <li> Step 1:<br>
+<p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 07 05" src="https://github.com/user-attachments/assets/043f3621-64d6-4838-90b9-dcdc36904eb5" /><p>
-กด Instance Name "vm0384" (หรือชื่อวีเอ็มของ นศ)<br>
-  <li> เลือก Tab interface และเลือก name (ae92325e-5f44) ในภาพ (ของ นศ จะต่างจากตัวอย่างนี้)<br><p><p>
+กด Instance Name "vm0384" (หรือชื่อวีเอ็มของ นศ)<br><p>
+  <li> Step 2:<br>
+<p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 09 47" src="https://github.com/user-attachments/assets/a455cf5b-76df-4fa6-847c-18a371f65e02" />
-  <li> ให้สังเกตว่า tab ด้ายซ้ายเปลี่ยนเป็น network แลมี tab Allowed Pairs กด "Add Allowed Address Pair"<br><p><p>
+<p>เลือก Tab interface และเลือก name (ae92325e-5f44) ในภาพ (ของ นศ จะต่างจากตัวอย่างนี้)<br><p>
+  <li> Step 3:<br>
+<p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 14 17" src="https://github.com/user-attachments/assets/0a0e9ebb-ca3d-4c15-9616-41408b9a5bb5" />
+<p>ให้สังเกตว่า tab ด้ายซ้ายเปลี่ยนเป็น network <br><p>
 <img width="700" height="320" alt="Screenshot 2569-04-03 at 23 29 32" src="https://github.com/user-attachments/assets/fccc4780-00d2-4b04-8487-307e47f614d1" />
-
-  <li> กำหนดค่า Fixed IP Address และ Mac Address ของวีเอ็มภายในที่ นศ​จะสร้างขึ้น (ในตอนถัดไป) <b>นศ จะต้องกำหนดค่าเหล่านี้เอง ในส่วน IP Address ให้เลือกค่า Fixed IP Address ค่าหนึ่งที่ยังไม่ถูกใช้ ส่วน Mac Addrsss ให้กำหนดค่าที่ไม่ซ้ำกับ Mac Address อื่นใน network ภายใน ซึ่งวีธีง่ายๆวิธีหนึ่งคือ เปลี่ยนค่า 16 bits เริ่มต้นจาก ของที่ OpenStack แจกให้เป็น "00:02:xx:xx:xx:xx:xx" หรือเปลี่ยนส่วนอื่นด้วยก็ได้ เป็นต้น</b> เสร็จแล้วให้กด กด Submit<br><p><p>
+<p>เลือก tab Allowed Pairs และกด "Add Allowed Address Pair"<br><p>
+  <li> Step 4:<br>
+<p>
 <img width="700" height="350" alt="Screen Shot 2568-11-16 at 03 19 05" src="https://github.com/user-attachments/assets/2fe41a65-0aef-49a9-b135-296fa4f931fb" />
-  <li> ได้ค่า Allowed Pair ดังภาพ (ตัวอย่าง) <br><p><p>
+<p> กำหนดค่า Fixed IP Address และ Mac Address ของวีเอ็มภายในที่ นศ​จะสร้างขึ้น (ในตอนถัดไป) <b>นศ จะต้องกำหนดค่าเหล่านี้เอง ในส่วน IP Address ให้เลือกค่า Fixed IP Address ค่าหนึ่งที่ยังไม่ถูกใช้ เช่น 10.0.1.158 ส่วน Mac Addrsss ให้กำหนดค่าที่ไม่ซ้ำกับ Mac Address อื่นใน network ภายใน ซึ่งวีธีง่ายๆวิธีหนึ่งคือ สมมุติว่า OPenStack แจก Fixed IP Address ให้วีเอ็มของมันคือ "fa:16:3e:6b:fc:b8" เราอาจเปลี่ยนค่า 16 bits เริ่มต้นจาก ของที่ OpenStack แจกให้เป็น "00:02" (หรือ "00:01" หรือแบบอื่น หรือจะเปลี่ยนส่วนอื่นด้วยก็ได้) ดังนั้นจะได้ MAC address ที่จะให้กับวีเอ็มภายในคือ "00:02:3e:6b:fc:b8" เป็นต้น</b> เสร็จแล้วให้กด กด Submit<br><p>
+  <li> Step 5:<br>
+<p>
 <img width="871" height="434" alt="Screen Shot 2568-11-16 at 03 25 27" src="https://github.com/user-attachments/assets/83d3a31f-7304-419a-8b0d-3ec394c18765" />
-</ol>
+ได้ค่า Allowed Pair ดังภาพ (ตัวอย่าง) <br><p>
+</ul>
 <b>ผู้อ่านต้องจำค่า IP address และ MAC address ใน Allowed Pair นี้เพื่อใช้กำหนดให้เป็นค่า IP และ MAC address ของ NIC ของวีเอ็มที่จะรันภายใน วีเอ็มที่สร้างโดย OpenStack</b>
